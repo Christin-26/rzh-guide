@@ -3802,6 +3802,7 @@ corStability(boot)`}],workflowMeta=window.RZH_WORKFLOW_META||{};workflows.forEac
             <span><b>${statCourseChapters.length}</b> 统计课章节</span>
             <span><b>${courseModules.length}</b> R 系统课</span>
           </div>
+          <p class="home-maker-credit"><span>制作</span><strong>SYSU-Christin</strong></p>
         </div>
       </section>
 
