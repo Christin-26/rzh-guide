@@ -132,7 +132,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="site.css?v=74">
+  <link rel="stylesheet" href="site.css?v=75">
   <script>
     (() => {
       try {
@@ -358,7 +358,7 @@
         <button class="icon-button menu-button" id="menu-button" type="button" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
           <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
         </button>
-        <a class="fx-brand" href="#home"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="currentColor"/><path d="M6 27C15 27 14 13 21 13S26 27 34 27M7 31h26" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.4"/><circle cx="29" cy="10" r="3.2" fill="#ffbc70"/></svg>R知</a>
+        <a class="fx-brand" href="#home"><svg width="39" height="39" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="12" fill="#075c51"/><g stroke="#fff2dc" stroke-width="1.75" stroke-linecap="round" fill="none"><path d="M15 32q6-3 7-10m-4 7-7-3m10 0 8-4"/><path fill="#f6818b" d="M10 14Q13 6 21 10Q29 7 30 15Q30 24 21 24Q11 24 10 14Z"/><path d="M10 14q10 1 13 9m7-10q-7 1-11 6m-4-6q6-4 8 2"/></g></svg>R知</a>
 <nav class="fx-nav" aria-label="主菜单"><a href="#home">首页</a><a href="#learn">系统学习</a><a href="#functions">函数词典</a><a href="#statistics">统计学</a><a href="#visual-tools/charts">图表实验室</a><a href="#all-tools">全部工具</a></nav>
 <div class="breadcrumb" id="breadcrumb">学习首页</div>
         <div class="topbar-actions">
@@ -480,7 +480,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <aside class="learning-dock is-hidden" id="learning-dock" aria-live="polite"></aside>
-  <script src="site.js?v=124" defer></script>
+  <script src="site.js?v=125" defer></script>
   <script>
     (() => {
       const loadExtended = () => {
@@ -490,7 +490,7 @@
             return;
           }
           const script = document.createElement("script");
-          script.src = "site-extended.js?v=124";
+          script.src = "site-extended.js?v=125";
           script.onload = () => window.RZH_HYDRATE_EXTENDED?.();
           document.head.appendChild(script);
         };
