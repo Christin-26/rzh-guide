@@ -132,7 +132,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="site.css?v=75">
+  <link rel="stylesheet" href="site.css?v=76">
   <script>
     (() => {
       try {
@@ -171,14 +171,7 @@
 <body>
   <div class="rzh-boot" id="rzh-boot" role="status" aria-live="polite" aria-label="R知正在载入">
     <div class="rzh-boot-card">
-      <div class="rzh-rose" aria-hidden="true">
-        <i class="rzh-petal"></i>
-        <i class="rzh-petal"></i>
-        <i class="rzh-petal"></i>
-        <i class="rzh-petal"></i>
-        <i class="rzh-petal"></i>
-        <i class="rzh-petal"></i>
-      </div>
+      <svg width="62" height="62" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 1 36 8V26L20 39 4 26V8Z" fill="#233f39"/><path d="M20 4 33 10V25L20 35 7 25V10Z" stroke="#dbbe87" fill="none"/><path d="M14 29V11H21C29 11 29 21 21 21H14M20 21 26 29" fill="none" stroke="#fff4d9" stroke-width="2.6"/><path d="M21 12 25 16 21 20 17 16Z" fill="#d75866"/></svg>
       <div class="rzh-boot-copy">
         <strong>R知</strong>
         <span>正在加载课程和词典</span>
@@ -358,8 +351,8 @@
         <button class="icon-button menu-button" id="menu-button" type="button" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
           <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
         </button>
-        <a class="fx-brand" href="#home"><svg width="39" height="39" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="12" fill="#075c51"/><g stroke="#fff2dc" stroke-width="1.75" stroke-linecap="round" fill="none"><path d="M15 32q6-3 7-10m-4 7-7-3m10 0 8-4"/><path fill="#f6818b" d="M10 14Q13 6 21 10Q29 7 30 15Q30 24 21 24Q11 24 10 14Z"/><path d="M10 14q10 1 13 9m7-10q-7 1-11 6m-4-6q6-4 8 2"/></g></svg>R知</a>
-<nav class="fx-nav" aria-label="主菜单"><a href="#home">首页</a><a href="#learn">系统学习</a><a href="#functions">函数词典</a><a href="#statistics">统计学</a><a href="#visual-tools/charts">图表实验室</a><a href="#all-tools">全部工具</a></nav>
+        <a class="fx-brand" href="#home"><svg width="38" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path d="M20 1 36 8V26L20 39 4 26V8Z" fill="#233f39"/><path d="M20 4 33 10V25L20 35 7 25V10Z" stroke="#dbbe87" fill="none"/><path d="M14 29V11H21C29 11 29 21 21 21H14M20 21 26 29" fill="none" stroke="#fff4d9" stroke-width="2.6"/><path d="M21 12 25 16 21 20 17 16Z" fill="#d75866"/></svg>R知</a>
+<nav class="fx-nav" aria-label="主菜单"><a href="#home">首页</a><a href="#learn">学习中心</a><a href="#functions">函数词典</a><a href="#all-tools">全部工具</a></nav>
 <div class="breadcrumb" id="breadcrumb">学习首页</div>
         <div class="topbar-actions">
           <a class="icon-button" href="#all-tools" data-route="all-tools" aria-label="打开全部功能" title="全部功能">
@@ -386,7 +379,7 @@
       <main id="app" tabindex="-1" aria-live="polite"></main>
 
       <footer class="site-footer">
-        <span>R知 · R、统计与研究应用</span>
+        <span><a href="#letter">使用说明</a>　·　R知</span>
         <span class="site-footer-credit">制作：<strong>SYSU-Christin</strong></span>
       </footer>
     </div>
@@ -480,7 +473,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <aside class="learning-dock is-hidden" id="learning-dock" aria-live="polite"></aside>
-  <script src="site.js?v=125" defer></script>
+  <script src="site.js?v=126" defer></script>
   <script>
     (() => {
       const loadExtended = () => {
@@ -490,7 +483,7 @@
             return;
           }
           const script = document.createElement("script");
-          script.src = "site-extended.js?v=125";
+          script.src = "site-extended.js?v=126";
           script.onload = () => window.RZH_HYDRATE_EXTENDED?.();
           document.head.appendChild(script);
         };
