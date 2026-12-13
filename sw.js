@@ -1,10 +1,10 @@
-const CACHE_NAME = "rzh-public-v145";
+const CACHE_NAME = "rzh-public-v146";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./site.css?v=73",
-  "./site.js?v=123",
-  "./site-extended.js?v=123",
+  "./site.css?v=74",
+  "./site.js?v=124",
+  "./site-extended.js?v=124",
   "./manifest.webmanifest",
   "./assets/icon.svg",
 ];
@@ -17,7 +17,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+      Promise.all(keys.filter((key) => key.startsWith("rzh-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
   );
   self.clients.claim();
@@ -35,7 +35,7 @@ self.addEventListener("fetch", (event) => {
             return response;
           })
           .catch(() => cached);
-        return cached || network;
+        return network;
       })
     );
     return;

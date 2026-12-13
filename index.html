@@ -132,7 +132,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="site.css?v=73">
+  <link rel="stylesheet" href="site.css?v=74">
   <script>
     (() => {
       try {
@@ -154,7 +154,7 @@
         dismissed = true;
         const boot = document.getElementById("rzh-boot");
         if (!boot) return;
-        const wait = Math.max(0, 360 - performance.now());
+        const wait = Math.max(0, 100 - performance.now());
         window.setTimeout(() => {
           boot.classList.add("is-ready");
           window.setTimeout(() => boot.remove(), 360);
@@ -164,7 +164,7 @@
 
     window.setTimeout(() => {
       const status = document.querySelector(".rzh-boot-copy span");
-      if (status) status.textContent = "网络稍慢，正在继续整理内容…";
+      if (status) status.textContent = "正在加载课程资源，请稍候…";
     }, 7000);
   </script>
 </head>
@@ -180,8 +180,8 @@
         <i class="rzh-petal"></i>
       </div>
       <div class="rzh-boot-copy">
-        <strong>R 正在盛开</strong>
-        <span>正在整理函数、示例与学习路径</span>
+        <strong>R知</strong>
+        <span>正在加载课程和词典</span>
         <div class="rzh-boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
     </div>
@@ -308,7 +308,7 @@
         </a>
         <a class="nav-item" href="#learn" data-route="learn">
           <svg class="icon" aria-hidden="true"><use href="#icon-workflow"></use></svg>
-          <span>教学与专题</span>
+          <span>系统学习</span>
         </a>
         <a class="nav-item" href="#statistics" data-route="statistics">
           <svg class="icon" aria-hidden="true"><use href="#icon-scale"></use></svg>
@@ -358,14 +358,16 @@
         <button class="icon-button menu-button" id="menu-button" type="button" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
           <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
         </button>
-        <div class="breadcrumb" id="breadcrumb">学习首页</div>
+        <a class="fx-brand" href="#home"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="currentColor"/><path d="M6 27C15 27 14 13 21 13S26 27 34 27M7 31h26" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.4"/><circle cx="29" cy="10" r="3.2" fill="#ffbc70"/></svg>R知</a>
+<nav class="fx-nav" aria-label="主菜单"><a href="#home">首页</a><a href="#learn">系统学习</a><a href="#functions">函数词典</a><a href="#statistics">统计学</a><a href="#visual-tools/charts">图表实验室</a><a href="#all-tools">全部工具</a></nav>
+<div class="breadcrumb" id="breadcrumb">学习首页</div>
         <div class="topbar-actions">
           <a class="icon-button" href="#all-tools" data-route="all-tools" aria-label="打开全部功能" title="全部功能">
             <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
           </a>
           <button class="search-trigger" id="open-search" type="button" aria-label="搜索函数、统计概念、R 包、方法、模型、图形、符号、术语或报错">
             <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
-            <span>搜索</span>
+            <span>搜索函数、课程…</span><kbd>/</kbd>
           </button>
           <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深浅色主题">
             <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
@@ -394,7 +396,7 @@
     <a href="#home" data-route="home"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg><span>首页</span></a>
     <a href="#functions" data-route="functions"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg><span>函数</span></a>
     <a href="#code-parser" data-route="code-parser"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg><span>代码</span></a>
-    <button id="mobile-search" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>搜索</span></button>
+    <a href="#learn" data-route="learn"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg><span>学习</span></a><button hidden id="mobile-search"></button>
     <a href="#saved" data-route="saved"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg><span>我的</span></a>
   </nav>
 
@@ -478,7 +480,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <aside class="learning-dock is-hidden" id="learning-dock" aria-live="polite"></aside>
-  <script src="site.js?v=123" defer></script>
+  <script src="site.js?v=124" defer></script>
   <script>
     (() => {
       const loadExtended = () => {
@@ -488,7 +490,7 @@
             return;
           }
           const script = document.createElement("script");
-          script.src = "site-extended.js?v=123";
+          script.src = "site-extended.js?v=124";
           script.onload = () => window.RZH_HYDRATE_EXTENDED?.();
           document.head.appendChild(script);
         };
