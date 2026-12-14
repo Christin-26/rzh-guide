@@ -1,10 +1,9 @@
-const CACHE_NAME = "rzh-public-v150";
+const CACHE_NAME = "rzh-public-v151";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./site.css?v=78",
-  "./site.js?v=128",
-  "./site-extended.js?v=128",
+  "./site.js?v=129",
   "./manifest.webmanifest",
   "./assets/icon.svg",
 ];
