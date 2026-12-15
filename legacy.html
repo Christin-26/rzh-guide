@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="author" content="SYSU-Christin">
+  <meta name="description" content="R知面向公共卫生、流行病学、医学与心理学学习者，提供中文 R 函数词典、卫生统计学基础与进阶课程、统计概念速查、研究方法和可视化工具">
+  <title>R知 · 中文 R 函数、统计学与研究应用学习平台</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <style>
+    .rzh-boot {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg, #f6f4ee);
+      background:
+        radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--brand, #2f6b5b) 16%, transparent), transparent 19rem),
+        color-mix(in srgb, var(--bg, #f6f4ee) 94%, transparent);
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 320ms ease, visibility 320ms ease;
+    }
+
+    .rzh-boot.is-ready {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .rzh-boot-card {
+      display: grid;
+      justify-items: center;
+      gap: 18px;
+      text-align: center;
+      color: var(--text, #24312b);
+    }
+
+    .rzh-rose {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      filter: drop-shadow(0 13px 24px color-mix(in srgb, var(--brand, #2f6b5b) 22%, transparent));
+    }
+
+    .rzh-rose::after {
+      content: "R";
+      position: absolute;
+      inset: 33px;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, white 74%, transparent);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--surface, #fff) 84%, transparent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
+      color: var(--brand-strong, #1f5145);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .rzh-petal {
+      position: absolute;
+      left: 37px;
+      top: 7px;
+      width: 34px;
+      height: 49px;
+      border-radius: 58% 42% 62% 38% / 68% 58% 42% 32%;
+      background: var(--brand, #2f6b5b);
+      background: linear-gradient(150deg, color-mix(in srgb, var(--accent, #e9a7a3) 82%, white), var(--brand, #2f6b5b));
+      transform-origin: 50% 47px;
+      opacity: .9;
+      animation: rzh-rose-open 1.85s cubic-bezier(.2, .78, .24, 1) infinite;
+    }
+
+    .rzh-petal:nth-child(2) { transform: rotate(60deg) scale(.94); animation-delay: -1.58s; }
+    .rzh-petal:nth-child(3) { transform: rotate(120deg) scale(.88); animation-delay: -1.31s; }
+    .rzh-petal:nth-child(4) { transform: rotate(180deg) scale(.94); animation-delay: -1.04s; }
+    .rzh-petal:nth-child(5) { transform: rotate(240deg) scale(.88); animation-delay: -.77s; }
+    .rzh-petal:nth-child(6) { transform: rotate(300deg) scale(.94); animation-delay: -.5s; }
+
+    .rzh-boot-copy strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      letter-spacing: .03em;
+    }
+
+    .rzh-boot-copy span {
+      color: var(--muted, #68756f);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+
+    .rzh-boot-dots {
+      display: flex;
+      gap: 7px;
+      margin-top: 9px;
+      justify-content: center;
+    }
+
+    .rzh-boot-dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brand, #2f6b5b);
+      animation: rzh-dot 1.2s ease-in-out infinite;
+    }
+
+    .rzh-boot-dots i:nth-child(2) { animation-delay: .16s; }
+    .rzh-boot-dots i:nth-child(3) { animation-delay: .32s; }
+
+    @keyframes rzh-rose-open {
+      0%, 100% { scale: .82; rotate: -3deg; opacity: .6; }
+      48% { scale: 1.08; rotate: 2deg; opacity: 1; }
+    }
+
+    @keyframes rzh-dot {
+      0%, 100% { opacity: .28; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rzh-petal,
+      .rzh-boot-dots i {
+        animation: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="site.css?v=78">
+  <script>
+    (() => {
+      try {
+        let accent = localStorage.getItem("rzh-accent-theme");
+        if (accent === "peach") {
+          accent = "orange";
+          localStorage.setItem("rzh-accent-theme", accent);
+        }
+        if (["forest", "sky", "purple", "pink", "lime", "tiffany", "cream", "moonwhite", "deepspace", "orange", "darkred", "rose", "maple", "osmanthus", "bamboo", "cloudspring", "cloudmilk", "carbonpink", "neonpurple", "mintbrown", "applecheese", "creamstar"].includes(accent)) {
+          document.documentElement.dataset.accent = accent;
+        }
+      } catch (_) {}
+    })();
+
+    window.dismissRzhBoot = (() => {
+      let dismissed = false;
+      return () => {
+        if (dismissed) return;
+        dismissed = true;
+        const boot = document.getElementById("rzh-boot");
+        if (!boot) return;
+        const wait = Math.max(0, 100 - performance.now());
+        window.setTimeout(() => {
+          boot.classList.add("is-ready");
+          window.setTimeout(() => boot.remove(), 360);
+        }, wait);
+      };
+    })();
+
+    window.setTimeout(() => {
+      const status = document.querySelector(".rzh-boot-copy span");
+      if (status) status.textContent = "正在加载课程资源，请稍候…";
+    }, 7000);
+  </script>
+</head>
+<body>
+  <div class="rzh-boot" id="rzh-boot" role="status" aria-live="polite" aria-label="R知正在载入">
+    <div class="rzh-boot-card">
+      <svg width="62" height="62" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 6Q21 2 39 4Q49 5 49 15L48 39Q48 48 38 48L14 49Q3 49 3 38L4 16Q4 9 7 6Z" fill="#146255" transform="rotate(-4 26 26)"/>
+<path d="M14 41Q17 28 17 15M11 19C19 9 36 11 33 20Q31 27 16 28Q23 27 28 35T40 39" stroke="#fffbe9" stroke-width="4.2"/>
+<path d="M35 15Q29 11 32 8Q34 5 37 9Q38 3 42 5Q45 6 43 10Q49 10 47 14Q46 17 42 16Q43 22 39 21Q36 21 36 17Q31 20 30 16Z" fill="#ff9ba2" stroke="#133e36" stroke-width="1.5"/>
+<circle cx="39" cy="13" r="2.7" fill="#ffda6a"/>
+</svg>
+      <div class="rzh-boot-copy">
+        <strong>R知</strong>
+        <span>正在加载课程和词典</span>
+        <div class="rzh-boot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.7-3.7"></path>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8"></path>
+      <path d="M5 10v10h14V10M9 20v-6h6v6"></path>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+    </symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+      <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+      <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+    </symbol>
+    <symbol id="icon-braces" viewBox="0 0 24 24">
+      <path d="M8 3H6a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h2"></path>
+      <path d="M16 3h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-2"></path>
+    </symbol>
+    <symbol id="icon-workflow" viewBox="0 0 24 24">
+      <circle cx="5" cy="5" r="2"></circle>
+      <circle cx="19" cy="5" r="2"></circle>
+      <circle cx="12" cy="19" r="2"></circle>
+      <path d="M7 5h10M6 7l5 10M18 7l-5 10"></path>
+    </symbol>
+    <symbol id="icon-scale" viewBox="0 0 24 24">
+      <path d="M4 20V8M20 20V8M8 20h8"></path>
+      <path d="M7 8h10l-2.5-4h-5L7 8Z"></path>
+      <path d="M8 13h8M9 17h6"></path>
+    </symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+      <path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3Z"></path>
+      <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"></path>
+      <path d="m5 14 .8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"></path>
+    </symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24">
+      <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.8L6 21V4.5Z"></path>
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24">
+      <path d="M5 3h14v18H5z"></path>
+      <path d="M8 8h8M8 12h8M8 16h5"></path>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+      <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M14 7l5 5-5 5"></path>
+    </symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+      <path d="M19 12H5M10 7l-5 5 5 5"></path>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"></path>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M10.4 4a1.85 1.85 0 0 1 3.2 0l8.1 14A2 2 0 0 1 20 21H4a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.2" />
+    </symbol>
+    <symbol id="icon-sigma" viewBox="0 0 24 24">
+      <path d="M19 7V4H5l8 8-8 8h14v-3" />
+    </symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 1 0 0 18h1.4a1.8 1.8 0 0 0 1.1-3.2 1.8 1.8 0 0 1 1.1-3.2H18A3 3 0 0 0 21 11.6 8.7 8.7 0 0 0 12 3Z"></path>
+      <circle cx="7.6" cy="10" r="1"></circle>
+      <circle cx="9.5" cy="6.8" r="1"></circle>
+      <circle cx="13.7" cy="6.5" r="1"></circle>
+      <circle cx="16.4" cy="9.2" r="1"></circle>
+    </symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24">
+      <path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"></path>
+    </symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+      <path d="m7 9 3 3-3 3M13 15h4"></path>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3 4 6v5c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10V6l-8-3Z"></path>
+      <path d="m9 12 2 2 4-4"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="#home" data-route="home" aria-label="R知首页">
+        <svg width="38" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 6Q21 2 39 4Q49 5 49 15L48 39Q48 48 38 48L14 49Q3 49 3 38L4 16Q4 9 7 6Z" fill="#146255" transform="rotate(-4 26 26)"/>
+<path d="M14 41Q17 28 17 15M11 19C19 9 36 11 33 20Q31 27 16 28Q23 27 28 35T40 39" stroke="#fffbe9" stroke-width="4.2"/>
+<path d="M35 15Q29 11 32 8Q34 5 37 9Q38 3 42 5Q45 6 43 10Q49 10 47 14Q46 17 42 16Q43 22 39 21Q36 21 36 17Q31 20 30 16Z" fill="#ff9ba2" stroke="#133e36" stroke-width="1.5"/>
+<circle cx="39" cy="13" r="2.7" fill="#ffda6a"/>
+</svg>
+        <span class="brand-copy">
+          <strong>R知</strong>
+          <small>R · 统计 · 研究应用</small>
+        </span>
+      </a>
+      <button class="sidebar-close" id="sidebar-close" type="button" aria-label="关闭导航">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+
+      <nav class="side-nav">
+        <a class="nav-item active" href="#home" data-route="home">
+          <svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>
+          <span>首页</span>
+        </a>
+        <a class="nav-item" href="#all-tools" data-route="all-tools">
+          <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+          <span>全部功能</span>
+        </a>
+        <a class="nav-item" href="#learn" data-route="learn">
+          <svg class="icon" aria-hidden="true"><use href="#icon-workflow"></use></svg>
+          <span>系统学习</span>
+        </a>
+        <a class="nav-item" href="#statistics" data-route="statistics">
+          <svg class="icon" aria-hidden="true"><use href="#icon-scale"></use></svg>
+          <span>统计基础</span>
+        </a>
+        <a class="nav-item" href="#functions" data-route="functions">
+          <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+          <span>函数词典</span>
+        </a>
+        <a class="nav-item" href="#code-parser" data-route="code-parser">
+          <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+          <span>代码解析</span>
+        </a>
+        <a class="nav-item" href="#workflows" data-route="workflows">
+          <svg class="icon" aria-hidden="true"><use href="#icon-workflow"></use></svg>
+          <span>问题导航</span>
+        </a>
+        <a class="nav-item" href="#reference" data-route="reference">
+          <svg class="icon" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+          <span>基础速查</span>
+        </a>
+        <a class="nav-item" href="#visual-tools/colors" data-route="visual-tools">
+          <svg class="icon" aria-hidden="true"><use href="#icon-scale"></use></svg>
+          <span>可视化工具</span>
+        </a>
+        <a class="nav-item" href="#glossary" data-route="glossary">
+          <svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg>
+          <span>专业术语</span>
+        </a>
+
+        <a class="nav-item" href="#saved" data-route="saved">
+          <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+          <span>收藏与笔记</span>
+        </a>
+      </nav>
+
+    </aside>
+
+    <button class="mobile-scrim" id="mobile-scrim" type="button" aria-label="关闭导航"></button>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="icon-button page-back is-hidden" id="page-back" type="button" aria-label="返回上一个页面" title="返回上一个页面">
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
+          <span>返回</span>
+        </button>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="打开导航" aria-controls="sidebar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+        <a class="fx-brand" href="#home"><svg width="38" height="38" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 6Q21 2 39 4Q49 5 49 15L48 39Q48 48 38 48L14 49Q3 49 3 38L4 16Q4 9 7 6Z" fill="#146255" transform="rotate(-4 26 26)"/>
+<path d="M14 41Q17 28 17 15M11 19C19 9 36 11 33 20Q31 27 16 28Q23 27 28 35T40 39" stroke="#fffbe9" stroke-width="4.2"/>
+<path d="M35 15Q29 11 32 8Q34 5 37 9Q38 3 42 5Q45 6 43 10Q49 10 47 14Q46 17 42 16Q43 22 39 21Q36 21 36 17Q31 20 30 16Z" fill="#ff9ba2" stroke="#133e36" stroke-width="1.5"/>
+<circle cx="39" cy="13" r="2.7" fill="#ffda6a"/>
+</svg>R知</a>
+<nav class="fx-nav" aria-label="主菜单"><a href="#home">首页</a><a href="#learn">学习中心</a><a href="#functions">函数词典</a><a href="#all-tools">全部工具</a></nav>
+<div class="breadcrumb" id="breadcrumb">学习首页</div>
+        <div class="topbar-actions">
+          <a class="icon-button" href="#all-tools" data-route="all-tools" aria-label="打开全部功能" title="全部功能">
+            <svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg>
+          </a>
+          <button class="search-trigger" id="open-search" type="button" aria-label="搜索函数、统计概念、R 包、方法、模型、图形、符号、术语或报错">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <span>搜索函数、课程…</span><kbd>/</kbd>
+          </button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+            <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+            <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          </button>
+          <button class="icon-button" id="palette-toggle" type="button" aria-label="选择主题颜色" title="选择主题颜色">
+            <svg class="icon" aria-hidden="true"><use href="#icon-palette"></use></svg>
+          </button>
+          <a class="icon-button saved-shortcut" href="#saved" data-route="saved" aria-label="打开收藏">
+            <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+            <span class="favorite-dot" data-favorite-count>0</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="app" tabindex="-1" aria-live="polite"></main>
+
+      <footer class="site-footer">
+        <span><a href="#letter">使用说明</a>　·　R知</span>
+        <span class="site-footer-credit">制作：<strong>SYSU-Christin</strong></span>
+      </footer>
+    </div>
+  </div>
+
+  <nav class="mobile-tabbar" aria-label="移动端主导航">
+    <a href="#home" data-route="home"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg><span>首页</span></a>
+    <a href="#functions" data-route="functions"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg><span>函数</span></a>
+    <a href="#code-parser" data-route="code-parser"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg><span>代码</span></a>
+    <a href="#learn" data-route="learn"><svg class="icon" aria-hidden="true"><use href="#icon-note"></use></svg><span>学习</span></a><button hidden id="mobile-search"></button>
+    <a href="#saved" data-route="saved"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg><span>我的</span></a>
+  </nav>
+
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head">
+      <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+      <label class="sr-only" id="search-title" for="global-search">搜索函数、统计概念、方法、模型、图形、符号和报错</label>
+      <input id="global-search" type="search" autocomplete="off" placeholder="搜索 coxph、标准误、p 值、logistic、森林图或缺失值…">
+      <button class="close-button" id="close-search" type="button" aria-label="关闭搜索">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+    <div class="search-type-row" role="group" aria-label="搜索类型">
+      <button class="search-type active" type="button" data-action="search-type" data-type="全部" aria-pressed="true">全部</button>
+      <button class="search-type" type="button" data-action="search-type" data-type="函数" aria-pressed="false">函数</button>
+      <button class="search-type" type="button" data-action="search-type" data-type="统计" aria-pressed="false">统计/课程</button>
+      <button class="search-type" type="button" data-action="search-type" data-type="R包" aria-pressed="false">R 包</button>
+      <button class="search-type" type="button" data-action="search-type" data-type="符号" aria-pressed="false">符号</button>
+      <button class="search-type" type="button" data-action="search-type" data-type="教程" aria-pressed="false">教程</button>
+      <button class="search-type" type="button" data-action="search-type" data-type="术语" aria-pressed="false">术语</button>
+      <button class="search-type" type="button" data-action="search-type" data-type="报错" aria-pressed="false">报错</button>
+    </div>
+    <div class="search-results" id="global-search-results" aria-live="polite"></div>
+    <div class="search-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>Enter</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </dialog>
+
+  <dialog class="accent-dialog" id="accent-dialog" aria-labelledby="accent-dialog-title">
+    <div class="accent-dialog-head">
+      <div class="g-sample" aria-hidden="true"></div>
+      <div><span class="eyebrow" id="g-active-accent"></span><h2 id="accent-dialog-title">选择主题颜色</h2></div>
+      <button class="close-button" id="close-accent-dialog" type="button" aria-label="关闭主题颜色选择">
+        <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+      </button>
+    </div>
+    <p>点选配色，上方的玫瑰会随之变化。当前浏览器会记住你的选择。</p>
+    <section class="accent-section" aria-labelledby="accent-solid-title">
+      <h3 class="accent-section-title" id="accent-solid-title">清新单色</h3>
+      <div class="accent-options" role="group" aria-labelledby="accent-solid-title">
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="forest" aria-pressed="true"><span class="accent-swatch forest"></span><strong>青绿色</strong><small>沉静、适合长时间阅读</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="sky" aria-pressed="false"><span class="accent-swatch sky"></span><strong>天蓝色</strong><small>清爽、适合白天使用</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="purple" aria-pressed="false"><span class="accent-swatch purple"></span><strong>紫色</strong><small>柔和、偏学术笔记感</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="pink" aria-pressed="false"><span class="accent-swatch pink"></span><strong>亮粉色</strong><small>粉嫩轻盈、明快不沉闷</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="lime" aria-pressed="false"><span class="accent-swatch lime"></span><strong>青柠黄绿</strong><small>清爽鲜亮、带一点春日感</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="tiffany" aria-pressed="false"><span class="accent-swatch tiffany"></span><strong>蒂芙尼蓝</strong><small>清透、轻盈而精致</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="cream" aria-pressed="false"><span class="accent-swatch cream"></span><strong>米白色</strong><small>温润自然、适合纸质感阅读</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="moonwhite" aria-pressed="false"><span class="accent-swatch moonwhite"></span><strong>月洞白</strong><small>清亮留白、柔和而不寡淡</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="deepspace" aria-pressed="false"><span class="accent-swatch deepspace"></span><strong>深空灰</strong><small>低亮度冷灰、专注沉静</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="orange" aria-pressed="false"><span class="accent-swatch orange"></span><strong>爱马仕橙</strong><small>明亮温暖、醒目有活力</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="darkred" aria-pressed="false"><span class="accent-swatch darkred"></span><strong>暗红色</strong><small>稳重、强调学术质感</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="rose" aria-pressed="false"><span class="accent-swatch rose"></span><strong>玫瑰粉</strong><small>比亮粉更浓郁、更接近玫瑰色</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="maple" aria-pressed="false"><span class="accent-swatch maple"></span><strong>枫叶朱</strong><small>偏朱红的秋日色调，热烈稳重</small></button>
+      </div>
+    </section>
+    <section class="accent-section accent-section-duo" aria-labelledby="accent-warm-duo-title">
+      <h3 class="accent-section-title" id="accent-warm-duo-title">温润双色</h3>
+      <div class="accent-options" role="group" aria-labelledby="accent-warm-duo-title">
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="osmanthus" aria-pressed="false"><span class="accent-swatch osmanthus duo"></span><strong>桂香金 × 池水青</strong><small>暖金与清青并用，雅致而有层次</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="bamboo" aria-pressed="false"><span class="accent-swatch bamboo duo"></span><strong>竹叶青 × 宣纸白</strong><small>清润竹绿配纸白，安静耐看</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="cloudspring" aria-pressed="false"><span class="accent-swatch cloudspring duo"></span><strong>云朵蓝 × 春日粉</strong><small>轻蓝与柔粉交叠，清透又明快</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="cloudmilk" aria-pressed="false"><span class="accent-swatch cloudmilk duo"></span><strong>云霄 × 乳白</strong><small>清蓝天空配温润乳白，干净通透</small></button>
+      </div>
+    </section>
+    <section class="accent-section accent-section-duo" aria-labelledby="accent-duo-title">
+      <h3 class="accent-section-title" id="accent-duo-title">个性撞色</h3>
+      <div class="accent-options" role="group" aria-labelledby="accent-duo-title">
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="carbonpink" aria-pressed="false"><span class="accent-swatch carbonpink duo"></span><strong>碳黑 × 甜酷粉</strong><small>冷静底色配明亮粉色，甜中带酷</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="neonpurple" aria-pressed="false"><span class="accent-swatch neonpurple duo"></span><strong>霓虹蓝 × 电光紫</strong><small>高饱和冷色组合，科技感更强</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="mintbrown" aria-pressed="false"><span class="accent-swatch mintbrown duo"></span><strong>奶薄荷 × 碳棕</strong><small>柔和薄荷配深棕，安静又有层次</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="applecheese" aria-pressed="false"><span class="accent-swatch applecheese duo"></span><strong>苹果青 × 奶酪色</strong><small>清新果绿配暖黄，轻快但不刺眼</small></button>
+        <button class="accent-option" type="button" data-action="set-accent" data-accent="creamstar" aria-pressed="false"><span class="accent-swatch creamstar duo"></span><strong>米白 × 星光蓝</strong><small>暖米色配清澈蓝，柔和又有精神</small></button>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog class="function-peek" id="function-peek" aria-label="函数速览">
+    <div id="function-peek-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <aside class="learning-dock is-hidden" id="learning-dock" aria-live="polite"></aside>
+  <script src="site.js?v=129" defer></script>
+</body>
+</html>

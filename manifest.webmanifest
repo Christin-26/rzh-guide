@@ -4,11 +4,11 @@
   "description": "面向公共卫生、医学与心理学学习者的中文 R 函数词典、统计学课程、统计概念与研究应用工具",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f7f9f8",
-  "theme_color": "#066e60",
+  "background_color": "#fdf9ee",
+  "theme_color": "#295f4d",
   "icons": [
     {
-      "src": "assets/icon.svg",
+      "src": "assets/mark-091.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
