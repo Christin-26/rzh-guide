@@ -1,32 +1,37 @@
-const CACHE_NAME = "rzh-public-v152";
-const entry = new URL("./index.html", self.location.href).href;
-const home = new URL("./", self.location.href).href;
-self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const response = await fetch(entry, {cache:"reload"});
-    if (!response.ok || !(await response.clone().text()).includes('name="rzh-version" content="09.1"')) {
-      throw Error("Release is not ready");
-    }
-    await cache.put(entry, response);
-    await cache.addAll(["./manifest.webmanifest", "./assets/mark-091.svg"]);
-    await self.skipWaiting();
-  })());
-});
-self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    for (const k of await caches.keys()) {
-      if (k.startsWith("rzh-public-") && k !== CACHE_NAME) await caches.delete(k);
-    }
-    await self.clients.claim();
-  })());
-});
-self.addEventListener("fetch", event => {
-  const req=event.request, url=new URL(req.url);
-  if (req.method!=="GET" || url.origin!==self.location.origin) return;
-  if (req.mode==="navigate" && [entry,home].includes(url.origin+url.pathname)) {
-    event.respondWith(fetch(req).catch(()=>caches.match(entry)));
-  } else if(req.mode!=="navigate"){
-    event.respondWith(caches.match(req).then(hit=>hit || fetch(req)));
-  }
-});
+const cacheName="rzh-public-v153"
+const entry=new URL("index.html",self.location.href).href
+const home=new URL("./",self.location.href).href
+const core=["assets/app092.js","assets/charts092.js","assets/entries092.js"]
+self.addEventListener("install",e=>e.waitUntil((async()=>{
+ const cache=await caches.open(cacheName)
+ const page=await fetch(entry,{cache:"no-cache"})
+ if(!page.ok||!(await page.clone().text()).includes('app092.js'))throw Error('release pending')
+ await cache.put(entry,page)
+ await cache.addAll(core.map(f=>new Request(new URL(f,self.location.href),{cache:"force-cache"})))
+ await self.skipWaiting()
+})()))
+self.addEventListener("activate",e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(/^rzh-public-v15[12]$/.test(k))await caches.delete(k)
+ await self.clients.claim()
+})()))
+self.addEventListener("fetch",e=>{
+ const req=e.request,url=new URL(req.url)
+ if(req.method!=="GET"||url.origin!==location.origin)return
+ if(req.mode==="navigate"&&[entry,home].includes(url.origin+url.pathname)){
+   const live=fetch(req).then(r=>{if(!r.ok)throw Error();return r})
+   e.respondWith((async()=>{
+     const fallback=await caches.match(entry)
+     if(!fallback)return live
+     return Promise.race([live.catch(()=>fallback),new Promise(resolve=>setTimeout(()=>resolve(fallback),3500))])
+   })())
+ }else if(req.mode!=="navigate"&&/092/.test(url.pathname)){
+   e.respondWith((async()=>{
+     const c=await caches.open(cacheName)
+     const cached=await c.match(req)
+     if(cached)return cached
+     const r=await fetch(req)
+     if(r.ok)await c.put(req,r.clone())
+     return r
+   })())
+ }
+})
