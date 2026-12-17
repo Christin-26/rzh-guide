@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="10.1"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="11.0"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
 <script>
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
@@ -1074,6 +1074,74 @@ dialog:has(.proofPair){width:min(96vw,1160px);max-width:96vw}
 @media(min-width:851px){.workshop:has(.proof) .stage{position:sticky;top:84px}}
 @media(max-width:850px){.workshop:has(.proof) .worktop{grid-template-columns:minmax(0,1fr);gap:18px}.proofPair{grid-template-columns:1fr}.settings.proof{padding:15px;scroll-margin-top:80px}.proofTools{gap:10px}.proofTools span{font-size:12px}.proofTools button{font-size:13px}.proofTools button:last-child{padding:6px}.workshop .stage .under{flex-wrap:wrap;gap:6px}.historyTools{gap:9px}}
 
+</style><style>.compass{max-width:1020px}
+.questionBand,.notepad{background-color:var(--wash);background-image:repeating-linear-gradient(0deg,transparent 0 29px,var(--edge) 30px);border-radius:5px 10px 4px 9px;position:relative}
+.questionBand{display:flex;align-items:center;justify-content:space-between;padding:26px 5%;margin:27px 0 13px;gap:18px}
+.questionBand .imprint{width:105px;flex:none;transform:rotate(-6deg)}
+.questionBand h2,.compass .spread h2{font:700 clamp(22px,2.3vw,31px)/1.45 var(--pen);margin:6px 0}
+.questionBand p,.notepad p{margin:4px 0;line-height:1.8}
+.pickTrail,.smsFiles,.tryopts,.visitLegend,.lessonBid{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.pickTrail{margin:23px 0 0;padding:16px 0;border-block:1px dashed var(--rule);font-size:14px;color:var(--muted)}
+.pickTrail a,.questionBand a,.notepad strong,.lessonBid a{color:var(--accent);font-weight:650}
+.pickTrail a:hover,.questionBand a:hover,.lessonBid a:hover{text-decoration:underline;text-underline-offset:4px}
+.methodPaths,.visitGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%}
+.methodPaths a{display:flex;align-items:center;gap:17px;padding:25px 10px 25px 4px;border-bottom:1px solid var(--rule);transition:background .2s}
+.methodPaths a:hover{background:var(--wash);color:var(--accent)}
+.methodPaths .imprint{width:63px;flex:none}
+.methodPaths em{font:600 24px var(--hand);color:var(--warm)}
+.methodPaths b{font-size:18px;line-height:1.55}
+.methodPaths small{display:block;line-height:1.6;margin-top:5px;color:var(--muted)}
+.methodPaths a>svg:last-child{margin-left:auto;flex:none}
+.methodFoot{margin-top:32px}
+.notepad{padding:22px clamp(12px,4%,28px);margin-bottom:24px}
+.notepad h3{margin:0 0 14px}
+.notepad svg{width:100%;max-height:225px;margin-top:10px}
+.tryopts button{padding:7px 11px;border-radius:7px;font-size:14px;background:var(--card);border:1px solid var(--rule);color:var(--ink)}
+.tryopts [aria-pressed=true],.neighbor .chosen{background:var(--accent);color:white}
+.neighbor{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:9px 0}
+.neighbor.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.neighbor span{background:var(--card);padding:7px 0;border-radius:3px;text-align:center;font:14px/1.7 var(--mono)}
+.neighbor b{display:block;border-top:1px dashed currentColor;padding-top:4px;margin-top:4px}
+.visitLegend{margin:18px 0 12px;color:var(--muted);font-size:14px}
+.visitLegend span:before,.people i{content:'';display:inline-block;aspect-ratio:1;border-radius:2px;background:var(--accent);transform:rotate(2deg)}
+.visitLegend span:before{width:11px;margin-right:5px}
+.visitLegend span:nth-child(2):before,.people .away{background:var(--warm);border-radius:50%}
+.visitLegend span:nth-child(3):before,.people .unconfirmed{background:transparent;border:1px dashed currentColor}
+.visitGrid{text-align:center;margin:0 0 12px}
+.people{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:146px;margin:8px auto}
+.people i{width:100%}
+.people i:nth-child(3n){transform:rotate(-5deg)}
+.seedCode,.samplePara{border-block:1px dashed var(--rule);margin-block:18px;padding:12px 0}
+.seedCode summary,.samplePara summary{font-weight:600;color:var(--accent)}
+.smsFiles button{font-size:14px}
+.bookRef{display:block;margin:20px 0;color:var(--muted)}
+.lessonBid{justify-content:space-between;border-block:1px dashed var(--rule);padding:12px 0;margin:6px 0 19px;font-size:15px}
+@media (max-width:760px){
+.methodPaths{grid-template-columns:1fr}
+.methodPaths a{gap:13px;padding:16px 4px}
+.methodPaths b{font-size:16px}
+.methodPaths .imprint{width:42px}
+.questionBand{padding:18px;display:block}
+.questionBand .imprint{display:none}
+.compass .linehead{gap:10px}
+.compass .plainbtn{font-size:14px}
+.lesson .rail{overflow-x:auto;justify-content:flex-start;gap:10px}
+.lesson .rail a{flex:none;min-width:30px}
+.lesson .rail a.active span{display:inline}
+.tryopts{gap:6px}
+.tryopts button{padding:7px 9px}
+.lessonBid{font-size:14px}
+.crumb{flex-wrap:wrap}
+}
+
+@media(min-width:761px){
+body:not([data-single="1"]) .lesson .practical{grid-template-rows:max-content 1fr;row-gap:0}
+body:not([data-single="1"]) .lesson .practical>.work{grid-row:1/3;grid-column:2}
+}
+.practical .afterTry .quiz{margin-top:6px}
+.people i.guessed{outline:1px solid var(--ink);outline-offset:1px}
+.practical .script pre{overflow-wrap:anywhere}
+
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook">
 <svg viewBox="0 0 340 192" aria-hidden="true" fill="none" stroke="#463a31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1102,4 +1170,4 @@ dialog:has(.proofPair){width:min(96vw,1160px);max-width:96vw}
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries092.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app101.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries092.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app110.js"></script></body></html>
