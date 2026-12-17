@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="11.0"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="12.0"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
 <script>
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
@@ -1142,6 +1142,67 @@ body:not([data-single="1"]) .lesson .practical>.work{grid-row:1/3;grid-column:2}
 .people i.guessed{outline:1px solid var(--ink);outline-offset:1px}
 .practical .script pre{overflow-wrap:anywhere}
 
+</style><style>
+.refpage [hidden]{display:none!important}
+.refpage :is(section,#morphR){scroll-margin-top:104px}
+.refpage section:focus{outline:none}
+.caseR{display:flex;gap:8px 18px;font-size:16px;line-height:1.8;border-left:3px solid var(--warm);padding:4px 15px;margin:18px 0 12px;max-width:880px}
+.caseR b{white-space:nowrap;color:var(--warm);font:600 18px/1.65 var(--pen)}
+.refpage .standfirst{margin-bottom:10px}
+.hopR,.methodsR,.trialpick,.argtools,.findR{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.hopR button,.argtools button,.trialpick button,.methodsR button{display:inline-flex;gap:6px;align-items:center;color:var(--accent);font-size:14px;padding:10px 0;font-weight:600}
+.hopR button:hover,.argtools button:hover,.zeroR button:hover{text-decoration:underline;text-underline-offset:4px}
+.hopR .ico,.argtools .ico{width:14px;height:14px}
+.refpage .twocol{margin-top:22px}
+.refpage .primary h2{font-size:23px}
+.refpage .sidehead{margin:22px 0 12px}
+.refpage .sidehead h2{margin:0}
+.findR{border:1px solid var(--rule);border-radius:6px;padding:0 12px;flex-wrap:nowrap;background:var(--card);margin-bottom:6px}
+.findR:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--wash)}
+.findR input{width:0;flex:1;min-width:0;font:inherit;font-size:16px;background:none;padding:10px 0;border:0;color:var(--ink);outline:none}
+.findR small,.argtools,.methodR,.optionR{font-size:13px;line-height:1.6;color:var(--muted)}
+.refpage .arg>summary{display:flex;align-items:center}
+.refpage .arg>summary code{max-width:58%;overflow-wrap:anywhere}
+.refpage .arg>summary small{max-height:5em;overflow:auto;min-width:0}
+.refpage .arg[open]>summary small{max-height:none}
+.refpage .arg>summary .ico{flex:none}
+.refpage .arg[open]>summary code{box-shadow:inset 0 -6px var(--wash)}
+.refpage .choice{padding:7px 0;align-items:start;overflow-wrap:anywhere}
+.refpage .choice button{display:inline-flex;align-items:center;gap:8px}
+.refpage .choice button:hover{border-color:var(--accent);background:var(--wash)}
+.refpage .choice button svg{flex:none}
+.refpage .choice code{overflow-wrap:anywhere;text-align:left}
+.methodR,.optionR{display:block;margin:10px 0 5px;overflow-wrap:anywhere}
+.methodR{color:var(--warm);font-family:var(--mono)}
+.argtools{margin-top:6px;align-items:baseline;justify-content:space-between}
+.argtools button{font-weight:400;font-size:13px;padding:6px 0;color:var(--muted)}
+.argtools .source{max-width:100%}
+.argtools summary{cursor:pointer;color:var(--accent)}
+.methodsR,.trialpick{gap:8px}
+.trialpick button,.methodsR button{border:1px solid var(--rule);border-radius:6px;max-width:100%;overflow-wrap:anywhere;padding:8px 12px;font-family:var(--mono);white-space:normal}
+.trialpick button span{font-size:11px;opacity:.84}
+:is(.trialpick,.methodsR) button[aria-pressed=true]{color:var(--card);background:var(--accent);border-color:var(--accent)}
+.refpage .methodsR button:hover,.refpage .trialpick button:hover{border-color:var(--accent)}
+.longR summary,.zeroR button{color:var(--accent);cursor:pointer;font-weight:600}
+.trialruns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:15px;margin-top:15px}
+.trialrun{min-width:0}
+.refpage .trialrun .script{margin:0}
+.runout{padding:14px;background:var(--wash);border-radius:0 0 6px 6px}
+.runout pre{font:14px/1.7 var(--mono);max-height:320px;overflow:auto;margin:5px 0 0}
+.whyR{font-size:16px;padding-left:14px;border-left:2px solid var(--warm)}
+.pairR{padding:16px 0;border-bottom:1px dashed var(--rule)}
+.refpage .pairR h3{font-size:18px;line-height:1.6;margin:0 0 12px}
+.sampleOutput{white-space:pre-wrap}
+#trialR,#sampleR{margin-top:32px}
+@media(max-width:760px){.caseR{display:block;padding:2px 12px;font-size:15px}.caseR b{display:block}.hopR{gap:0 12px}.hopR button{font-size:13px;gap:2px}.refpage .primary h2{font-size:20px}.refpage .choice{display:block}.refpage .choice button{display:flex;margin-bottom:7px}.refpage .arg>summary code{max-width:48%}.refpage .arg>summary small{font-size:12px}.refpage .argtools button{min-height:38px}.refpage .argtools{gap:6px}.refpage .sidehead{gap:5px}}
+.refpage .runout pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:2;font-size:13px;padding:12px;max-height:410px}
+.refpage .trialrun .script code{overflow-wrap:anywhere}
+.refpage .trialpick button:last-child{font-family:inherit}
+.refpage .switchR{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}
+.refpage .switchR button{font:600 14px var(--mono);color:var(--accent);border:1px solid var(--rule);border-radius:6px;padding:8px 10px}
+.refpage .switchR button:hover{border-color:var(--accent)}
+.refpage .switchR small{font-size:13px}
+@media(max-width:670px){.trialruns{grid-template-columns:100%}.refpage .runout pre{font-size:12px}}
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook">
 <svg viewBox="0 0 340 192" aria-hidden="true" fill="none" stroke="#463a31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1170,4 +1231,4 @@ body:not([data-single="1"]) .lesson .practical>.work{grid-row:1/3;grid-column:2}
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries092.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app110.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app120.js"></script></body></html>
