@@ -1,11 +1,21 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="09.2"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学手记，提供函数词典、科研绘图与统计实验。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="10.0"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学手记，提供函数词典、科研绘图与统计实验。">
 <script>
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
  if(!Array.prototype.at)Array.prototype.at=function(i){return this[i<0?this.length+i:i]}
- window.rzFail=function(){if(!window.rzReady){var status=document.getElementById('loadState');if(status)status.textContent='加载未完成。请重试，或先打开旧版。'}}
- window.addEventListener('error',function(e){if(e.target===window||e.target.tagName==='SCRIPT')rzFail()},true)
- setTimeout(rzFail,18000)
+
+ window.rzFail=function(failed){
+  if(window.rzReady)return
+  var row=document.getElementById('retryRow')
+  if(!row)return
+  if(failed)window.rzBroken=true
+  row.hidden=false
+  if(window.rzBroken)document.getElementById('intro').classList.add('broken')
+  document.getElementById('loadState').textContent=window.rzBroken?'手记未能载入，请检查网络后重试。':'网络较慢，仍在加载。可以继续等待。'
+ }
+ window.addEventListener('error',function(e){if(e.target===window||e.target.tagName==='SCRIPT')rzFail(true)},true)
+ window.addEventListener('DOMContentLoaded',function(){if(!window.rzReady)rzFail(true)})
+ setTimeout(function(){rzFail(false)},15000)
 
  const raw=location.hash.slice(1).replace(/^\//,'')
  const [r,q]=raw.split('?')
@@ -18,7 +28,33 @@
  }
  if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))
 })()
-</script><title>R知 · 纸上手记</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTkgOVY1NEg1NiIgc3Ryb2tlPSIjMTc0ODcwIiBzdHJva2Utd2lkdGg9IjQuOCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0xOSA0NkMxOCAzOCAxOSAyNCAxOSAxNEMzOCA3IDUwIDI1IDIwIDMyQzMxIDMwIDMyIDQ3IDQxIDQ2UTUwIDQ1IDUyIDI5IiBzdHJva2U9IiMxNzQ4NzAiIHN0cm9rZS13aWR0aD0iNS44IiBmaWxsPSJub25lIi8+PHBhdGggZmlsbD0iIzQ3YjhhZCIgZD0iTTUwIDI5QzQyIDE2IDUxIDkgNjEgN1E2MiAyNCA1MCAyOSIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iNiIgcj0iMyIgZmlsbD0iI2Y4YmI0NCIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmOGJiNDQiLz48L3N2Zz4="><style>*{box-sizing:border-box}
+</script><title>R知 · 纸上手记</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTkgOVY1NEg1NiIgc3Ryb2tlPSIjMTc0ODcwIiBzdHJva2Utd2lkdGg9IjQuOCIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0xOSA0NkMxOCAzOCAxOSAyNCAxOSAxNEMzOCA3IDUwIDI1IDIwIDMyQzMxIDMwIDMyIDQ3IDQxIDQ2UTUwIDQ1IDUyIDI5IiBzdHJva2U9IiMxNzQ4NzAiIHN0cm9rZS13aWR0aD0iNS44IiBmaWxsPSJub25lIi8+PHBhdGggZmlsbD0iIzQ3YjhhZCIgZD0iTTUwIDI5QzQyIDE2IDUxIDkgNjEgN1E2MiAyNCA1MCAyOSIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iNiIgcj0iMyIgZmlsbD0iI2Y4YmI0NCIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iMzYiIHI9IjMiIGZpbGw9IiNmOGJiNDQiLz48L3N2Zz4="><style>body:has(#intro) .mast,body:has(#intro) footer{display:none}
+#intro{display:grid;place-items:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at center,transparent 40%,#c8ae7714),radial-gradient(#9d845626 .7px,transparent .9px) 0 0/19px 19px;padding:20px 0}
+.daybook{width:min(90vw,550px);text-align:center;padding-bottom:6vh}
+.daybook>svg{width:min(76%,312px,52vh);margin:auto}
+#intro h1{margin:10px auto 27px;font:700 40px/1.3 var(--pen);color:#204e43}
+#intro h1 span{font-size:23px;letter-spacing:.12em;vertical-align:middle;margin-left:16px;padding-left:16px;border-left:1px solid #ab946e;color:#544034}
+#intro .search{margin:0 auto;width:100%;height:58px;background:#fffdf9;border:1.7px solid #443a2f;box-shadow:2px 3px #96b4a5}
+#intro .search input{font-size:16px;min-width:0}
+#intro .search button{background:#285948;color:white}
+#loadState,#retryRow{font-size:14px;color:#645848;line-height:1.9}
+#retryRow{margin-top:9px}#retryRow>*{color:#285948;text-decoration:underline;text-underline-offset:4px}
+.trailInk{margin:32px auto 14px;overflow:hidden;width:88px;height:4px;border-radius:100%;background:#e2d8bf}
+.trailInk:before{content:'';display:block;width:43%;height:100%;background:#377e6b;animation:travel 1.65s ease-in-out infinite alternate}
+@keyframes travel{to{transform:translateX(135%)}}
+.pageFlip{transform-origin:170px 111px;animation:pageInk 3.8s ease-in-out infinite;opacity:0}
+@keyframes pageInk{0%,57%{opacity:0;transform:skewY(0) scaleX(1)}59%{opacity:1}72%{transform:skewY(-9deg) scaleX(.3)}79%{transform:skewY(10deg) scaleX(-.24)}93%{opacity:1;transform:scaleX(-1)}97%,100%{opacity:0;transform:scaleX(-1)}}
+.inkTrace{stroke-dasharray:1;animation:sketchLine 3.8s ease-in-out infinite}
+@keyframes sketchLine{0%{stroke-dashoffset:1}44%,95%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.rise{transform-origin:170px 82px;animation:budMove 3.8s ease-in-out infinite}
+@keyframes budMove{0%,100%{transform:rotate(-4deg) scale(.94)}47%{transform:rotate(6deg) scale(1.03)}}
+.gleam{animation:glowInk 1.9s ease-in-out infinite alternate}
+@keyframes glowInk{to{opacity:.4}}
+#intro.broken .trailInk{visibility:hidden}#intro.broken *{animation:none}
+@media(prefers-reduced-motion:reduce){#intro *,#intro *:before{animation:none}}
+@media(max-width:500px){#intro .search{padding-left:10px;gap:5px;height:52px}#intro .search input{font-size:16px;padding:0 4px}#intro .search input::placeholder{font-size:13px}#intro .search button{padding:0 13px}}
+
+*{box-sizing:border-box}
 :root{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;--serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif}
 body{margin:0;--bg:#fcfaf4;--ink:#203c34;--muted:#617268;--accent:#166956;--warm:#bb7148;--tint:#e1f1e9;--edge:#e2e2d6;--round:20px;background:var(--bg);color:var(--ink);font-size:15px}
 button,a,input{color:inherit;background:none;border:0;font:inherit;padding:0;text-decoration:none}
@@ -1008,7 +1044,62 @@ dialog:has(.looktwice){width:min(94%,1000px)}
 .stop .blade svg,.leafText:after{transition:none}
 }
 
-.s0{background-image:url(assets/ink092-0.jpg)}.s1{background-image:url(assets/ink092-1.jpg)}.s2{background-image:url(assets/ink092-2.jpg)}.s3{background-image:url(assets/ink092-3.jpg)}</style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section class="lead"><div class="wrap"><div class="hero"><h1>R 语言与医学统计</h1>
-<form class="search" role="search" onsubmit="event.preventDefault();window.queuedSearch=true;document.getElementById('loadState').textContent='词典载入后将自动搜索…'"><input id="early" type="search" aria-label="搜索" placeholder="搜函数、参数、统计方法或图形"><button>搜索</button></form>
-<p id="loadState" role="status">正在加载 R知，可以先输入关键词…</p>
-<button onclick="location.reload()">重新加载</button>　<a href="legacy.html">打开旧版</a></div></div></section></main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries092.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app092.js"></script></body></html>
+.s0{background-image:url(assets/ink092-0.jpg)}.s1{background-image:url(assets/ink092-1.jpg)}.s2{background-image:url(assets/ink092-2.jpg)}.s3{background-image:url(assets/ink092-3.jpg)}
+.workshop:has(.proof) .worktop{gap:3%;grid-template-columns:minmax(0,1.95fr) minmax(330px,1fr)}
+.settings.proof{padding:20px;display:block}
+.proofTabs,.historyTools,.proofFlags,.proofCheck,.proofTools{display:flex;align-items:center}
+.proofTabs{margin:18px 0 14px;border-bottom:1px solid var(--rule)}
+.proofTabs button{flex:1;padding:10px 0;color:var(--muted);font-size:15px}
+.proofTabs button[aria-pressed=true]{color:var(--accent);font-weight:650;box-shadow:0 -3px var(--accent) inset;background:var(--tint)}
+.historyTools,.proofFlags{gap:14px;flex-wrap:wrap}
+.historyTools button:disabled{opacity:.42;cursor:default}
+.proofTools{font-size:14px;color:var(--accent);gap:16px;flex-wrap:wrap;margin-top:14px;border-top:1px dashed var(--rule);padding-top:13px}
+.proofTools span{margin-right:auto;color:var(--muted);font-size:13px}
+.proofTools button:last-child{border:1px solid var(--accent);border-radius:6px;padding:7px 12px}
+.proofTools button:hover,.historyTools button:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.proof .effect{margin:12px 0;font-size:14px;line-height:1.75}
+.proofCheck{gap:7px;cursor:pointer;font-size:14px;margin-top:14px;min-height:30px}
+.proofCheck input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.proof input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.proof h4{margin:15px 0 9px}
+.inkInput{font-size:14px;display:block;margin:12px 0}
+.inkInput input{display:block;margin-top:5px;width:100%;color:var(--ink);font-size:16px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:#ffffffad}
+.proof small{display:block;font-size:13px;line-height:1.65;margin-top:13px}
+.proof h4 small{display:inline}
+.printCheck{margin-top:18px;padding:14px 18px;background:var(--tint);line-height:1.8;font-size:14px}
+.printCheck b{font:700 21px var(--pen);color:var(--accent)}
+.proofPair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.proofPair img{width:100%;display:block;margin-top:10px}
+dialog:has(.proofPair){width:min(96vw,1160px);max-width:96vw}
+@media(min-width:851px){.workshop:has(.proof) .stage{position:sticky;top:84px}}
+@media(max-width:850px){.workshop:has(.proof) .worktop{grid-template-columns:minmax(0,1fr);gap:18px}.proofPair{grid-template-columns:1fr}.settings.proof{padding:15px;scroll-margin-top:80px}.proofTools{gap:10px}.proofTools span{font-size:12px}.proofTools button{font-size:13px}.proofTools button:last-child{padding:6px}.workshop .stage .under{flex-wrap:wrap;gap:6px}.historyTools{gap:9px}}
+
+</style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
+<div class="daybook">
+<svg viewBox="0 0 340 192" aria-hidden="true" fill="none" stroke="#463a31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="170" cy="171" rx="119" ry="8" fill="#73572b" opacity=".08" stroke="none"/>
+<path d="M49 161Q80 134 72 102T33 77M269 91Q264 65 300 59" stroke-dasharray="3 7" stroke-width="2" opacity=".6"/>
+<g class="gleam" stroke-width="2.4"><path d="M43 37q0 13 12 14-12 2-12 15-1-13-12-15 11-1 12-14Z" fill="#f8c85f"/><path d="M297 101q0 12 10 13-10 1-10 13-2-12-11-13 10-1 11-13Z" fill="#f3b155"/><path d="M97 12v10m-5-5h10M264 30v13m-6-7h12" stroke="#a16138"/></g>
+<path d="M63 84Q128 71 170 96Q219 72 278 84L288 161Q215 151 183 169H157Q109 150 52 161Z" fill="#417b72"/>
+<path d="M68 75Q123 66 170 90Q210 68 272 75L281 153Q215 143 170 163Q121 142 59 153Z" fill="#ebd7b6"/>
+<path d="M73 67Q123 57 170 84Q211 59 267 67L276 144Q215 132 170 156Q123 132 64 144Z" fill="#fffdf7"/>
+<path d="M170 84V155M73 149Q118 142 145 153M197 151Q223 142 264 148" stroke-width="1.6"/>
+<path d="M89 89V125H148" stroke="#807562" stroke-width="2"/>
+<path class="inkTrace" pathLength="1" d="M92 121C113 121 106 88 123 90S132 119 147 120" stroke="#29776c" stroke-width="4"/>
+<g fill="#d98347" stroke="none"><circle cx="102" cy="105" r="3"/><circle cx="119" cy="99" r="3"/><circle cx="136" cy="111" r="3"/></g>
+<path d="M191 94L242 87M191 105L252 98M191 116L237 111M191 127L221 123" stroke="#948063" stroke-width="2.7"/>
+<path d="M230 65L232 92L241 83L250 90L248 65Z" fill="#db7c57"/>
+<g class="rise"><path d="M170 82Q159 53 184 29" stroke="#385c4c" stroke-width="4"/>
+<path d="M167 64Q139 67 131 38Q160 35 167 64Z" fill="#a2c779"/><path d="M172 47Q174 15 208 13Q203 47 172 47Z" fill="#6eb495"/>
+<path d="M145 49L166 64M172 46L194 27" stroke-width="2"/></g>
+<g class="pageFlip"><path d="M170 84Q210 58 263 66L274 144Q214 132 170 156Z" fill="#fff9e9" stroke-width="2.4"/><path d="M185 94L246 85M185 106L248 97M185 118L229 112" stroke="#bfad8f" stroke-width="2"/></g>
+</svg>
+<h1>R知<span>纸上手记</span></h1>
+<form class="search" role="search" onsubmit="event.preventDefault();if(!window.rzBroken){window.queuedSearch=true;document.getElementById('loadState').textContent='加载好就会自动搜索'}">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="early" autocomplete="off" aria-label="搜索" placeholder="搜函数、参数、统计方法或图形"><button>搜索</button></form>
+<div class="trailInk" aria-hidden="true"></div>
+<div id="loadState" role="status">正在翻开手记，可以先输入关键词</div>
+<div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
+<noscript>请开启 JavaScript 后刷新页面。</noscript>
+</div></section>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries092.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app100.js"></script></body></html>
