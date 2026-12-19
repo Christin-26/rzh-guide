@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="14.0"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="14.1"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
 <script>
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
@@ -1730,6 +1730,41 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 @media(min-width:981px){.professional .proFrame .refpage .transition{grid-template-columns:minmax(0,1fr);gap:10px}.professional .proFrame .transition>.ico{transform:rotate(90deg);margin:auto}}
 
 
+
+.rx .rsub .segments button{padding-inline:clamp(6px,.6vw,10px)}
+.rx .rinfo h2[tabindex]{outline:none}
+.rx .tracePrompt,.rx .traceReturn,.readDialog .traceReturn{color:var(--p);font:600 13px/1.55 var(--sans);padding:7px 0;overflow-wrap:anywhere}
+.rx .tracePrompt{display:flex;width:100%;justify-content:space-between;border-block:1px solid var(--edge);margin:2px 0 12px;min-height:39px;text-align:left}
+.rx .tracePrompt span{color:var(--muted);font-weight:400;white-space:nowrap}
+.rx .tracePrompt:hover,.rx .traceJump:hover,.rx .traceWrite:hover,.rx .traceWrite.current{background:var(--wash)}
+.rx .flowPanel section{margin:14px 0 18px;overflow-wrap:anywhere}
+.rx .flowPanel h3{font:600 14px/1.55 var(--sans);color:var(--ink);margin:8px 0}
+.rx .flowPanel p{font:14px/1.65 var(--sans);margin:7px 0 9px;color:var(--ink)}
+.rx .flowPanel code{color:var(--p);font:600 .98em var(--mono)}
+.rx .flowPanel>small{display:block;font:12px/1.7 var(--sans);margin-top:16px;border-top:1px solid var(--edge);padding-block:10px}
+.rx .flowPanel .traceJump,.rx .flowPanel .traceWrite{display:grid;align-items:center;text-align:left;width:100%;grid-template-columns:auto minmax(0,1fr) minmax(0,32%) 14px;gap:9px;font:13px/1.5 var(--sans);border-bottom:1px solid var(--edge);padding:10px 4px;overflow-wrap:anywhere}
+.rx .traceJump small{font:12px var(--mono);padding:5px;background:var(--wash);border-radius:4px}
+.rx .traceJump b,.rx .traceWrite b,.rx .traceJump svg{color:var(--p);font-weight:600}
+.rx .traceJump span{font:12px var(--mono);color:var(--muted);text-align:right}
+.rx .flowPanel .traceWrite{grid-template-columns:minmax(0,30%) minmax(0,1fr);font:13px/1.6 var(--mono);border-left:2px solid var(--p);padding-left:10px}
+.readDialog .traceReturn{margin:12px}.readDialog .overviewStep small{overflow-wrap:anywhere;max-width:12em}
+.rx .tracePrompt:focus-visible,.rx .flowPanel button:focus-visible{outline:2px solid var(--p)}
+.rx .rfile .traceOpen{color:var(--p);font-weight:600}
+.rx .rfile>div{gap:clamp(9px,1vw,15px)}
+.rx .rfile{container:rf / inline-size}
+@container rf (max-width:435px){.rx .rfile small,.rx .rfile button svg{display:none}.rx .rfile>div{gap:9px;font-size:12px}}
+@container rf (max-width:320px){.rx .rfile b,.rx .rfile>div .traceOpen{display:none}}
+@media(max-width:520px){.rx .rfile small,.rx .rfile button svg{display:none}.rx .rfile>div{font-size:12px}.rx .rinfo .rsub .segments button{padding-inline:7px}}
+@media(max-width:350px){.rx .rfile>div .traceOpen{display:none}}
+
+
+.rx .rword.traceToken{color:var(--teal);text-decoration:underline dotted;text-underline-offset:4px}
+.rx .rword.traceToken:hover{color:var(--p);background:var(--wash)}
+.rx .traceTable{font:13px var(--sans);color:var(--ink);background:var(--wash);padding:14px 12px 4px;border-radius:7px;margin-top:12px}
+.rx .traceTable table{width:100%;font:13px/1.5 var(--sans);margin:10px 0;border-collapse:collapse}
+.rx .traceTable :is(td,th){padding:5px 3px;text-align:center;border-bottom:1px solid var(--edge);background:none;color:var(--ink)}
+
+
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook">
 <svg viewBox="0 0 340 192" aria-hidden="true" fill="none" stroke="#463a31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1758,4 +1793,4 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app140.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app141.js"></script></body></html>
