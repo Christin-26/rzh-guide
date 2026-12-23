@@ -1910,6 +1910,16 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 .treeWindow:not(.zoomed) .atlasStop{gap:0}
 }
 @media(max-width:720px){.treeWindow:not(.zoomed) .topRow .atlasStop{justify-content:flex-start}}
+.atlas .atlasStop[aria-current] .ringMark{background:transparent;border-color:transparent;box-shadow:none;color:#4b3019}
+.atlas .atlasStop[aria-current] .ringMark:before{display:none}
+.ringMark .tipFlower{position:absolute;left:50%;top:50%;width:calc(var(--r)*1.65);height:auto;max-width:none;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.tipCount{position:relative;font-weight:800}
+.atlas .atlasStop[aria-current] .atlasName{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+.atlas .trace{animation-duration:.32s}
+.tipFlower .tipPetal{animation:openTip .42s var(--delay) cubic-bezier(.22,.8,.29,1.35) both;transform-origin:0 0}
+@keyframes openTip{from{transform:scale(.08) rotate(-32deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+}
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook">
 <svg viewBox="0 0 340 192" aria-hidden="true" fill="none" stroke="#463a31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1938,4 +1948,4 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app146.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app147.js"></script></body></html>
