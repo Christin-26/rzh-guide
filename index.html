@@ -1868,31 +1868,48 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 @media(max-width:1009px){
 .roadmap{max-width:790px;width:94%}.roadmap .mapspread{grid-template-columns:1fr;gap:16px}
 }
+.treeTools{display:none}
 @media(max-width:720px){
-.atlas .atlasPlate{aspect-ratio:9/7;overflow:hidden}
-.atlas .atlasArt{transform:scale(1.13);transform-origin:50% 60%}
-.atlas .limbName{top:calc((var(--gy) - 60%)*1.13 + 60%);left:calc((var(--gx) - 50%)*1.35 + 50%);font:650 clamp(12px,3.7vw,17px)/1.4 var(--sans);min-width:30%;min-height:44px;padding:4px 7px;border-radius:14px 5px}
-.atlas .limbName small{font-size:10px}
-.atlas .limbLinks{display:none}
-.atlas .inFocus .limbLinks{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:7px 0}
-.atlas .grove .atlasStop{position:static;transform:none;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;font-size:14px;--r:21px;padding:3px 6px;background:var(--wash);border-radius:8px;border:1px solid transparent;white-space:normal}
-.atlas .grove .atlasStop[aria-current]{border-color:var(--hue)}
-.atlas .ringMark{flex:none}
-.atlas .atlasName{padding:0}
-.atlas .grove{display:block;position:static}
-.atlas{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto}
-.atlasPlate,.atlas .grove{grid-column:1;grid-row:1}
-.atlas .grove{pointer-events:none;position:relative}
-.atlas .grove a{pointer-events:auto}
-.atlas .grove.inFocus{display:contents}
-.atlas .grove.inFocus .limbLinks{grid-column:1;grid-row:2}
-.atlas .grove.inFocus .limbName{top:calc((var(--gy) - 60%)*1.13 + 60%);grid-column:1;grid-row:1}
+.treeTools{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink);margin-bottom:6px}
+.treeTools button{font:inherit;border-radius:20px;padding:8px 14px;border:1px solid currentColor;color:var(--road0);background:var(--bg)}
+.treeWindow{overflow:auto;overscroll-behavior-x:contain}
+.treeWindow.zoomed .atlas{width:750px}
+.atlas{padding:0;margin:12px 0 0}
+.atlas .atlasStop{padding:0;justify-content:center}
 .roadmap .treeKey{font-size:12px}
+.treeWindow:not(.zoomed) .atlasPlate{width:100%;aspect-ratio:9/10;min-height:460px;max-height:620px}
+.treeWindow:not(.zoomed) .atlasArt{position:absolute;inset:0}
+.treeWindow:not(.zoomed) .atlasStop{--r:clamp(15px,4.4cqw,21px);gap:2px;font-size:clamp(11px,3.35cqw,15px)}
+.treeWindow:not(.zoomed) .atlasName{padding:2px;background:var(--bg)}
+.treeWindow:not(.zoomed) .limbName{padding:3px 5px;min-height:42px;justify-content:center;font-size:clamp(11px,3.2cqw,15px);border-radius:12px 4px;left:calc(50% + (var(--gx) - 50%)*.70)}
+.treeWindow:not(.zoomed) .limbName small{font-size:10px}
+.treeWindow:not(.zoomed) .onLeft .atlasStop{left:27%}
+.treeWindow:not(.zoomed) .onRight .atlasStop{left:73%}
+.treeWindow:not(.zoomed) .topRow .atlasStop{left:calc(50% + (var(--gx) - 50%)*1.09)}
+.treeWindow:not(.zoomed) .ringMark{font-size:10px}
+.treeWindow:not(.zoomed) .bookArt,.treeWindow:not(.zoomed) .birdArt{transform-origin:center;transform-box:fill-box;transform:scale(1.22,.82)}
 }
+@media(max-width:460px){
+.treeWindow:not(.zoomed) .grove:not(.topRow) .limbName{white-space:normal;width:21%;text-align:center;line-height:1.25}
+.treeWindow:not(.zoomed) .grove:not(.topRow) .limbName small{display:none}
+.treeWindow:not(.zoomed) .onRight .atlasStop{left:72%}
+.treeWindow:not(.zoomed) .onLeft .atlasStop{left:28%}
+}
+.phoneTwig{display:none}
 @media(max-width:720px){
-.atlas .grove.topRow .limbName{top:12%}
-.atlas .grove:nth-of-type(2) .limbName,.atlas .grove:nth-of-type(3) .limbName{top:36%}
+.treeWindow:not(.zoomed) .phoneTwig{display:inline}
+.treeWindow:not(.zoomed) .wideTwig{display:none}
+.treeWindow:not(.zoomed) .onLeft .atlasStop{left:25%}
+.treeWindow:not(.zoomed) .onRight .atlasStop{left:75%}
+.treeWindow:not(.zoomed) .grove:not(.topRow) .limbName{width:21%;white-space:normal;text-align:center;text-wrap:balance;padding:3px 2px;left:calc(50% + (var(--gx) - 50%)*.64)}
+.treeWindow:not(.zoomed) .grove:nth-of-type(n+4) .limbName{top:75.6%}
+.treeWindow:not(.zoomed) .atlasStop{min-height:40px}
 }
+@media(max-width:360px){
+.treeWindow:not(.zoomed) .onRight .atlasStop{font-size:10.5px}
+.treeWindow:not(.zoomed) .atlasStop{gap:0}
+}
+@media(max-width:720px){.treeWindow:not(.zoomed) .topRow .atlasStop{justify-content:flex-start}}
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook">
 <svg viewBox="0 0 340 192" aria-hidden="true" fill="none" stroke="#463a31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1921,4 +1938,4 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app145.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app146.js"></script></body></html>
