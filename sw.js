@@ -1,11 +1,11 @@
-const cacheName="rzh-public-v167"
+const cacheName="rzh-public-v168"
 const entry=new URL("index.html",self.location.href).href
 const home=new URL("./",self.location.href).href
-const core=["assets/app148.js","assets/charts092.js","assets/entries120.js"]
+const core=["assets/app149.js","assets/charts092.js","assets/entries120.js"]
 self.addEventListener("install",e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  const page=await fetch(entry,{cache:"no-cache"})
- if(!page.ok||!(await page.clone().text()).includes('app148.js'))throw Error('release pending')
+ if(!page.ok||!(await page.clone().text()).includes('app149.js'))throw Error('release pending')
  await cache.put(entry,page)
  await cache.addAll(core.map(f=>new Request(new URL(f,self.location.href),{cache:"force-cache"})))
  await self.skipWaiting()
@@ -24,7 +24,7 @@ self.addEventListener("fetch",e=>{
      if(!fallback)return live
      return Promise.race([live.catch(()=>fallback),new Promise(resolve=>setTimeout(()=>resolve(fallback),3500))])
    })())
- }else if(req.mode!=="navigate"&&/(092|100|101|110|120|130|140|141|142|143|144|145|146|147|148)/.test(url.pathname)){
+ }else if(req.mode!=="navigate"&&/(092|100|101|110|120|130|140|141|142|143|144|145|146|147|148|149)/.test(url.pathname)){
    e.respondWith((async()=>{
      const c=await caches.open(cacheName)
      const cached=await c.match(req)
