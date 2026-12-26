@@ -1984,7 +1984,6 @@ body:not(.professional) .lead{border-bottom:1px solid var(--rule);background-col
 #shortcuts a{padding:14px 4px;border:1px solid var(--rule);border-radius:10px 15px 12px 8px;background:color-mix(in srgb,var(--bg) 45%,white);box-shadow:0 3px 0 color-mix(in srgb,var(--mark) 26%,var(--bg)),0 7px 13px #33230009}
 #shortcuts a+a:before{display:none}
 #shortcuts .imprint{mix-blend-mode:multiply}
-#shortcuts a:hover b{text-decoration:none}
 .duet150{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 30px}
 .duet150 .sampleDoor{margin:0;box-sizing:border-box;padding:15px clamp(10px,1.5vw,21px);gap:14px;overflow:hidden;position:relative;border-color:var(--fine150);border-radius:13px}
 .duet150 svg{width:20%;max-width:100px}
@@ -2064,23 +2063,18 @@ body .doorlist a:hover{background:var(--wash)}
 @keyframes sway150{0%,100%{rotate:-2deg}50%{rotate:3deg}}
 @keyframes mark150{from{stroke-dashoffset:230}to{stroke-dashoffset:0}}
 @keyframes rise150{from{opacity:0;transform:translateY(9px) scale(.986)}to{opacity:1;transform:none}}
-@keyframes scoop150{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:no-preference){
  body:not([data-quiet="1"]) .spark150{animation:sparkle150 4s ease-in-out infinite}
  body:not([data-quiet="1"]) .rightink .imprint:first-child{animation:sway150 6s ease-in-out infinite;transform-origin:center 14%}
  body:not([data-quiet="1"]) .hero .stroke path{stroke-dasharray:230;animation:mark150 .95s var(--ease150) backwards}
  body:not([data-quiet="1"]) :is(#modal[open],#matches:not([hidden]),.nav150,.themelist){animation:rise150 .22s var(--ease150)}
- body:not([data-quiet="1"]) .duet150 a:hover :is(circle,path){animation:scoop150 .6s ease-in-out}
- .duet150 svg :nth-child(3n){animation-delay:.11s!important}
- .duet150 svg :nth-child(3n+1){animation-delay:.22s!important}
- :is(.mast nav a,.mast .util button,.panel150 button,.nav150 a,#shortcuts a,.duet150 a,.proCards>*,.labGrid>a,.themelist button,.doorlist a,.tries button,.proTry a,.imprint,.search button){transition:background-color .2s,color .2s,box-shadow .25s,translate .3s var(--ease150),rotate .34s var(--ease150),scale .24s var(--ease150)}
+ :is(.mast nav a,.mast .util button,.panel150 button,.nav150 a,.labGrid>a,.themelist button,.tries button,.proTry a,.search button){transition:background-color .2s,color .2s,box-shadow .25s,translate .3s var(--ease150),rotate .34s var(--ease150),scale .24s var(--ease150)}
  @media(hover:hover){
   :is(.mast nav a,.mast .util button,.tries button,.proTry a,.themelist button):hover{translate:0 -2px}
-  :is(#shortcuts a,.duet150 a,.labGrid>a):hover{translate:0 -4px;box-shadow:var(--lift150);border-color:var(--mark)}
-  .proCards>*:hover{translate:0 -4px;background:var(--wash)}
-  :is(#shortcuts,.themelist,.doorlist,.labGrid)>*:hover .imprint{rotate:-8deg;scale:1.1}
+  :is(.labGrid>a):hover{translate:0 -4px;box-shadow:var(--lift150);border-color:var(--mark)}
+  :is(.themelist,.labGrid)>*:hover .imprint{rotate:-8deg;scale:1.1}
  }
- :is(.mast button,.nav150 a,.proCards>*,#shortcuts a,.duet150 a,.doorlist a,.search button,.panel150 button):active{scale:.97;translate:0 1px}
+ :is(.mast button,.nav150 a,.search button,.panel150 button):active{scale:.97;translate:0 1px}
 }
 body[data-quiet="1"] *,body[data-quiet="1"] *:before,body[data-quiet="1"] *:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}
 

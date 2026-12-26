@@ -1,4 +1,4 @@
-const cacheName="rzh-public-v169"
+const cacheName="rzh-public-v170"
 const entry=new URL("index.html",self.location.href).href
 const home=new URL("./",self.location.href).href
 const core=["assets/app150.js","assets/charts092.js","assets/entries120.js"]
