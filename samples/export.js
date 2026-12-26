@@ -5,6 +5,7 @@ function saveFile(name,body,type){
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 function downloadStudy(kind){
+ const green="#00796b",red="#bd4d24"
  const {n,seed,level,q,day,nightRate,r,B,raw,means,lo,hi,ml,mh,adj,ma,truth,rate,night,a,b,idx,city,minutes}=J
  const i=r-1
  const csv=(name,rows)=>saveFile(name,rows.map(row=>row.map(v=>v==null?'NA':v).join(',')).join('\r\n')+'\r\n','text/csv')
@@ -26,19 +27,36 @@ function downloadStudy(kind){
  const T=isMean?truth:rate,x=isMean?means:raw,l=isMean?ml:lo,h=isMean?mh:hi,w=isMean?ma:adj
  const ids=[i,...Array.from({length:B},(_,j)=>j).filter(j=>j!==i)].slice(0,20)
  const min=Math.min(T,...ids.map(j=>l[j])),max=Math.max(T,...ids.map(j=>h[j]))
- const X=v=>48+555*(v-min)/(max-min)
- const chart=svg(ids.length*19+20,ids.map((j,k)=>{
-  const y=k*19+16
-  return text(20,y+4,j+1,12)+line(X(l[j]),y,X(h[j]),y,l[j]<=T&&h[j]>=T?green:red,4)+'<circle cx="'+X(x[j])+'" cy="'+y+'" r="4"/>'
- }).join('')+line(X(T),0,X(T),ids.length*19+10,'#213a49'))
+ const X=v=>max===min?339:60+558*(v-min)/(max-min)
+ const height=ids.length*21+75, end=height-30
+ const chart=svg(height,
+  '<rect x="0" y="17" width="646" height="21" rx="5" fill="#eff4f1"/>'+
+  text(26,12,'轮次',12)+text(Math.min(578,Math.max(117,X(T))),12,'真值 '+val(T),13)+
+  ids.map((j,k)=>{
+   const y=k*21+28,hit=l[j]<=T&&h[j]>=T
+   return text(26,y+4,j+1,13)+line(X(l[j]),y,X(h[j]),y,hit?green:red,4)+
+    (hit?`<circle cx="${X(x[j])}" cy="${y}" r="4"/>`:`<rect x="${X(x[j])-4}" y="${y-4}" width="8" height="8"/>`)
+  }).join('')+line(X(T),16,X(T),end,'#213a49',1.5)+line(60,end,618,end,'#62756e')+
+  text(82,end+18,val(min),13)+text(580,end+18,val(max),13))
  const body=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>样本之间 · R知实验报告</title>
- <style>body{max-width:800px;color:#173748;margin:5% auto;font:16px/1.8 system-ui;padding:0 5%}h2,b{color:#08766c}td,th{padding:6px;text-align:left;border-bottom:1px solid #ddd}table{width:100%}figure,table{break-inside:avoid}figure{margin:0}svg{width:100%}section{background:#eaf5f3;padding:14px}@media print{button{display:none}}</style>
- <button onclick="print()">打印 / 保存 PDF</button>　R知 · 样本之间
+ <style>
+ *{box-sizing:border-box}
+ html{color-scheme:light;background:#e9efe9;color:#18342d;font:16px/1.8 system-ui,sans-serif}
+ body{margin:3.5% auto;max-width:880px;padding:4% clamp(16px,5vw,64px);background:#fffdf7;box-shadow:0 10px 34px #17382f18;border-top:5px solid #24534b}
+ header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#386659}
+ button{background:#24534b;color:white;border-radius:7px;padding:9px 13px;font:inherit;font-size:14px;border:0;cursor:pointer}
+ h1,h2{font-family:"Songti SC",serif;line-height:1.3}h1{font-size:clamp(24px,4vw,35px)}h2{font-size:21px;border-bottom:1px solid #31544840;padding-bottom:8px;margin:28px 0 13px;break-after:avoid}
+ b,h2{color:#175c50}td,th{padding:6px 2px;text-align:left;border-bottom:1px solid #24534b20}td{text-align:right;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse}
+ figure,table,section{break-inside:avoid}figure{margin:24px 0 14px;padding:14px 0}svg{width:100%;display:block;fill:#18342d}figcaption,small{display:block;font-size:14px;color:#4a5953}
+ section{background:#eaf4ef;padding:14px 18px;border-left:4px solid #24534b}small{border-top:1px solid #24534b50;padding-top:14px}
+ @media print{button{display:none}html,body{background:white;box-shadow:none;padding:0;margin:0;font-size:11pt}body{max-width:none}figure{margin:16px auto}svg{max-height:100mm}section{padding-block:6px}}
+ </style>
+ <header><strong>R知　/　样本之间　·　实验报告</strong><button onclick="print()">打印或保存为 PDF</button></header>
  <h1>社区居民${isMean?'平均睡眠时长':'睡眠不足率'}调查</h1>
- <section>第 ${r} 轮 · ${n} 份答卷，夜班 ${night[i]} 份。<b>${val(x[i])}，${delta(x[i]-T)}。</b><br>${level}% 区间为 ${val(l[i])} 至 ${val(h[i])}，${l[i]<=T&&h[i]>=T?'包含':'未包含'}总体真值。按班次调整后为 ${val(w[i])}。</section>
+ <section>第 ${r} 轮 · ${n} 份答卷，夜班 ${night[i]} 份。<b>${val(x[i])}，${delta(x[i]-T)}。</b><br>${level}% 区间为 ${val(l[i])} 至 ${val(h[i])}，${l[i]<=T&&h[i]>=T?'包含':'未包含'}总体真值。${w[i]==null?'本轮只有一个班次的答卷，无法按班次加权。':'按班次加权后为 '+val(w[i])+'。'}</section>
  <h2>调查设计</h2>虚拟社区中非夜班 700 人、夜班 300 人，平均每晚睡眠不足 420 分钟的比例分别为 ${day}% 和 ${nightRate}%。组内独立有放回抽样，来自夜班组的概率为 ${q}%。重复 ${B} 轮，随机种子 ${seed}。
  <h2>重复调查</h2>${$id('viz').querySelector('table').outerHTML}
- <figure>${chart}<figcaption>第一行为所选轮次，最多展示 20 轮。竖线为真值。绿色区间覆盖真值，橙色未覆盖。</figcaption></figure>
+ <figure><b>各轮${isMean?'样本均数':'样本率'}与 ${level}% 置信区间</b>${chart}<figcaption>第一行为选中的第 ${r} 轮，共展示 ${ids.length} 轮。竖线是总体真值。绿色实线上的圆点表示该轮估计值，若区间没有覆盖真值，就用橙线和方点标出。</figcaption></figure>
  <h2>结果解读</h2>按当前规则反复招募，估计的理论期望为 ${val(isMean?J.expMean:J.expected)}。单轮误差受抽样波动影响，不能用它代替长期偏倚。${B<30?'当前轮次较少，建议增加轮数再评价覆盖率。':''}
  <p>${isMean?'均数采用 t 区间，非正态总体下为近似方法。':'比例采用 Wilson 区间。'}区间针对原始估计。平均误差仅使用两组都有答卷的轮次。后分层按 70% 和 30% 加权，依赖组内代表性。</p>
  <small>模拟数据，仅供教学。概念参考《卫生统计学》第八版第五、六章及《流行病学》第八版第四章第四节。可用配套 R 脚本复算。</small></html>`

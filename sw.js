@@ -1,17 +1,17 @@
-const cacheName="rzh-public-v170"
+const cacheName="rzh-public-v171"
 const entry=new URL("index.html",self.location.href).href
 const home=new URL("./",self.location.href).href
-const core=["assets/app150.js","assets/charts092.js","assets/entries120.js"]
+const core=["assets/app151.js","assets/charts092.js","assets/entries120.js"]
 self.addEventListener("install",e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  const page=await fetch(entry,{cache:"no-cache"})
- if(!page.ok||!(await page.clone().text()).includes('app150.js'))throw Error('release pending')
+ if(!page.ok||!(await page.clone().text()).includes('app151.js'))throw Error('release pending')
  await cache.put(entry,page)
  await cache.addAll(core.map(f=>new Request(new URL(f,self.location.href),{cache:"force-cache"})))
  await self.skipWaiting()
 })()))
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(/^rzh-public-v(?:15[1-9]|160)$/.test(k))await caches.delete(k)
+ for(const k of await caches.keys())if(/^rzh-public-v\d+$/.test(k)&&Number(k.slice(12))<171)await caches.delete(k)
  await self.clients.claim()
 })()))
 self.addEventListener("fetch",e=>{
@@ -20,11 +20,11 @@ self.addEventListener("fetch",e=>{
  if(req.mode==="navigate"&&[entry,home].includes(url.origin+url.pathname)){
    const live=fetch(req).then(r=>{if(!r.ok)throw Error();return r})
    e.respondWith((async()=>{
-     const fallback=await caches.match(entry)
+     const fallback=await (await caches.open(cacheName)).match(entry)
      if(!fallback)return live
      return Promise.race([live.catch(()=>fallback),new Promise(resolve=>setTimeout(()=>resolve(fallback),3500))])
    })())
- }else if(req.mode!=="navigate"&&/(092|100|101|110|120|130|140|141|142|143|144|145|146|147|148|149|150)/.test(url.pathname)){
+ }else if(req.mode!=="navigate"&&/(092|100|101|110|120|130|140|141|142|143|144|145|146|147|148|149|150|151)/.test(url.pathname)){
    e.respondWith((async()=>{
      const c=await caches.open(cacheName)
      const cached=await c.match(req)

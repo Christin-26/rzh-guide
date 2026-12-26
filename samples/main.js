@@ -12,4 +12,15 @@ function requestStudy(name,params){
  }catch{local()}
 }
 introData=constants.intro
-go(0)
+go(currentLeaf(),"init")
+let lastWidth=innerWidth
+let paintDelay
+window.addEventListener('resize',()=>{
+ if(innerWidth===lastWidth)return
+ lastWidth=innerWidth
+ clearTimeout(paintDelay)
+ paintDelay=setTimeout(()=>{
+  if(stage===1&&G?.city)drawGarden()
+  if(stage>1&&J?.raw&&!$id('work').inert)paint()
+ },100)
+})
