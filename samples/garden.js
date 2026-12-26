@@ -20,7 +20,7 @@ function startGarden(n=20,seed=14,resume=false){
  <figure class="garden"><div class="bar"><b id="round">第 1 轮</b><small><i class="dot"></i>至少 7 小时<i class="dot orange"></i>不足 7 小时</small></div>
  <canvas id="field" width="1360" height="1080" aria-label="从左上角社区抽取答卷，在右上方汇总比例，并将比例落在下方横轴"></canvas>
  <input type="range" id="scrub" min="0" max="300" value="0" aria-label="拖动查看本轮抽样过程" oninput="seekGarden(+this.value/100)">
- <div class="ticks"><span>总体</span><span>抽取</span><span>计算</span><span>落点</span></div>
+ <div class="ticks step150" aria-label="跳到抽样阶段">${['总体','抽取','计算','落点'].map((name,i)=>'<button type="button" onclick="seekGarden('+i+')">'+name+'</button>').join('')}</div>
  <div id="probe">点选居民看资料，或拖动上方进度条慢慢看。</div></figure>`
  window.scrollTo(0,0)
  if(resume){J=null;
@@ -107,6 +107,13 @@ function drawGarden(){
  const c=$id('field').getContext('2d'),ink='#193948',muted='#557481',gold='#d59014'
  c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,680,540)
  function circle(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+ function bead(x,y,r,color,lift=0){
+  if(lift>.01)circle(x+lift*4,y+lift*24,r*(1-lift*.18),'#16394618')
+  const fill=c.createRadialGradient(x-r*.36,y-r*.42,0,x,y,r)
+  fill.addColorStop(0,'#ffffff');fill.addColorStop(.27,color);fill.addColorStop(.74,color)
+  fill.addColorStop(1,color===green?'#055c57':color===red?'#ae4322':'#ab6916')
+  circle(x,y,r,fill)
+ }
  function label(s,x,y,size=16,color=ink,weight=500){
  c.fillStyle=color;c.textAlign='center';c.font=weight+' '+size+'px system-ui';c.fillText(s,x,y)
  }
@@ -124,7 +131,10 @@ function drawGarden(){
  let [x,y]=origin(id),[u,v]=dest(j),a=ease((t-.19-.34*j/n)/.46),r=n===20?12:6
  circle(u,v,r,'#eef3f4')
  if(t>0)circle(x,y,4,tone(id))
- if(t>0)circle(x+(u-x)*a,y+(v-y)*a-32*Math.sin(a*Math.PI),4+(r-4)*a,tone(id))
+ if(t>0){
+ const lift=Math.sin(a*Math.PI)
+ bead(x+(u-x)*a,y+(v-y)*a-31*lift,4+(r-4)*a+2*lift,tone(id),lift)
+ }
  })
  label(isMean?'总体 '+val(g.truth):'总体比例   29%',192,300,19,green,600)
  label(t<1?'等待抽样':isMean?Math.round(g.means[i]*n)+' ÷ '+n+(t>=1.5?' = '+val(g.means[i]):''):k+' / '+n+(t>=1.5?'   =   '+pc(p):''),548,300,21,ink,650)
@@ -161,13 +171,22 @@ function drawGarden(){
  })
  if(t>=2&&t<3){
  const a=ease(t-2),[tx,ty]=position(bin(i),level[bin(i)]+1),x=548+(tx-548)*a,y=277+(ty-277)*a
- circle(x,y,7,gold)
+ const bend=Math.min(63,Math.abs(tx-548)*.15)
+ const positionAt=f=>[548+(tx-548)*f,277+(ty-277)*f-bend*4*f*(1-f)]
+ c.beginPath();c.lineWidth=1.7;c.setLineDash([4,6]);c.strokeStyle='#c98624a6'
+ c.moveTo(548,277);c.quadraticCurveTo((tx+548)/2,(ty+277)/2-bend*2,tx,ty);c.stroke();c.setLineDash([]);c.lineWidth=1
+ for(let m=3;m>0;m--)if(a>.03*m)circle(...positionAt(a-.03*m),6-m,'#eba84080')
+ bead(...positionAt(a),7+2*Math.sin(a*Math.PI),gold,Math.sin(a*Math.PI))
  }
  if(t===3){
- const [x,y]=g.points[i];circle(x,y,7,'#e0a32444');circle(x,y,Math.max(3,radius),gold)
+ const [x,y]=g.points[i];circle(x,y,9,'#e0a32444');bead(x,y,Math.max(3,radius),gold)
  }
  label(isMean?'平均睡眠时长（分钟，每 4 分钟一列）':'样本中睡眠不足的比例',338,538,13,muted)
  $id('scrub').value=t*100
+ if($id('field').dataset.step!==String(Math.floor(t))){
+ $id('field').dataset.step=Math.floor(t)
+ document.querySelectorAll('.step150 button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===Math.floor(t))))
+ }
  $id('round').textContent='第 '+(i+1)+' 轮'
  $id('play').textContent=g.running?'暂停':done===1000?'换一组':g.mode!=='manual'?'继续播放':t===3?'再抽一次':t>0?'继续播放':'开始抽样'
  let key=[i,Math.floor(t),g.running,g.mode].join('/')

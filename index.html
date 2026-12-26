@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="14.2"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="15.0"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
 <script>
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
@@ -1958,6 +1958,453 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 .audit142 .experiment149{padding:10px;margin:8px 0}
 .audit142 .experiment149 h2{font-size:16px}
 .audit142 .controls149 button{padding:6px;font-size:13px}
+</style><style>
+/* 15.0 / notebook and field plots */
+body{--lift150:0 12px 24px -14px color-mix(in srgb,var(--ink) 25%,transparent);--ease150:cubic-bezier(.19,.78,.27,1);--fine150:color-mix(in srgb,var(--p) 21%,transparent)}
+body[data-where=home]:not(.professional) main{background:radial-gradient(ellipse at 10% 14%,color-mix(in srgb,var(--mark) 14%,transparent),transparent 28%),radial-gradient(ellipse at 92% 13%,color-mix(in srgb,var(--warm) 7%,transparent),transparent 28%)}
+body:not(.professional) .mast{box-shadow:0 5px 14px #4f382507}
+body:not(.professional) .lead{border-bottom:1px solid var(--rule);background-color:transparent}
+.collage150{position:absolute;pointer-events:none;width:20%;top:50%;color:var(--accent);transform:translateY(-50%)}
+.collage150 svg{width:100%;overflow:visible;display:block}
+.west{left:-1%}.east{right:-.4%}
+.artplace{z-index:1;transition:translate .65s var(--ease150);filter:drop-shadow(0 6px 2px #6d451022)}
+.leftink{translate:var(--dx,0) var(--dy,0)}
+.rightink{translate:calc(0px - var(--dx,0px)) calc(0px - var(--dy,0px))}
+.lead .hero h1{letter-spacing:.04em}
+.lead .series{letter-spacing:.14em}
+.lead .search{box-shadow:0 4px 0 var(--mark),0 9px 18px -8px #67492038;transition:box-shadow .25s,translate .25s}
+.lead .search:focus-within{translate:0 -2px;box-shadow:0 5px 0 var(--accent),0 12px 24px -11px var(--mark)}
+#matches{overscroll-behavior:contain;box-shadow:var(--lift150)}
+#matches .hitTitle{display:block;min-width:0;flex:1}
+#matches .hitTitle>span{overflow:hidden;display:block;white-space:nowrap;text-overflow:ellipsis;font-size:12px;margin-top:3px;color:var(--muted)}
+#matches .hitTitle>b{display:block}
+#matches .ico{flex-shrink:0}
+#matches a.selected{box-shadow:inset 3px 0 var(--p)}
+#shortcuts{padding:19px 0;gap:12px;border:0}
+#shortcuts a{padding:14px 4px;border:1px solid var(--rule);border-radius:10px 15px 12px 8px;background:color-mix(in srgb,var(--bg) 45%,white);box-shadow:0 3px 0 color-mix(in srgb,var(--mark) 26%,var(--bg)),0 7px 13px #33230009}
+#shortcuts a+a:before{display:none}
+#shortcuts .imprint{mix-blend-mode:multiply}
+#shortcuts a:hover b{text-decoration:none}
+.duet150{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 30px}
+.duet150 .sampleDoor{margin:0;box-sizing:border-box;padding:15px clamp(10px,1.5vw,21px);gap:14px;overflow:hidden;position:relative;border-color:var(--fine150);border-radius:13px}
+.duet150 svg{width:20%;max-width:100px}
+.duet150 .sampleDoor b{font-size:18px}
+.duet150 .sampleDoor small{font-size:13px;line-height:1.55}
+.duet150 strong{white-space:nowrap}
+.duet150 .slice150{color:var(--warm);background:color-mix(in srgb,var(--warm) 6%,var(--bg));border-color:color-mix(in srgb,var(--warm) 20%,transparent)}
+.professional .duet150 .slice150{color:var(--p);background:color-mix(in srgb,var(--p) 5%,var(--bg));border-color:var(--fine150)}
+body .doors{margin-top:32px}
+body .doorlist{background:color-mix(in srgb,var(--bg) 56%,transparent)}
+body .doorlist a:hover{background:var(--wash)}
+.nav150{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.nav150 b{font-size:13px;grid-column:1/-1;color:var(--muted)}
+.nav150 a,.nav150 button{display:flex;align-items:center;gap:10px;padding:12px 10px;color:var(--p);background:var(--wash);border-radius:9px;font-size:14px}
+.nav150 a:hover,.nav150 button:hover{box-shadow:inset 0 0 0 1px var(--p)}
+.nav150 .ico{width:18px;height:18px}
+.end150{display:flex;flex-wrap:wrap;margin:0}
+.end150>*:is(a,button){background:none;font-size:13px;padding:10px 4px}
+.professional[data-where=home] main{background:radial-gradient(ellipse at 76% 17%,color-mix(in srgb,var(--p) 7%,transparent),transparent 34%)}
+.proCover .proArt{width:44%}
+.density150{position:relative;isolation:isolate}
+.plot150{position:relative;min-width:0}
+.plot150:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(var(--fine150) .8px,transparent 1px) 0 0/14px 14px;mask-image:radial-gradient(ellipse,#000 20%,transparent 75%);z-index:-1}
+.plot150 canvas{display:block;width:100%;height:clamp(275px,26vw,390px);cursor:grab;touch-action:none;user-select:none;outline-offset:-4px}
+.plot150 canvas:active{cursor:grabbing}
+.caption150,.edge150,.tick150,.switch150{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--p);font-size:13px}
+.caption150{position:absolute;inset:0 0 auto;pointer-events:none;font:600 13px var(--mono)}
+.caption150 button{pointer-events:auto;border:1px solid var(--fine150);border-radius:30px;min-height:34px;min-width:62px;background:var(--bg);font:500 13px var(--sans)}
+.edge150{color:var(--muted);border-top:1px solid var(--fine150);padding-top:10px}
+.edge150 a{color:var(--p);font-weight:600}
+.density150.wide{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(20px,4vw,64px);margin:26px 0 42px;border:1px solid var(--fine150);padding:clamp(15px,3vw,38px);border-radius:18px;background:linear-gradient(127deg,color-mix(in srgb,var(--p) 5%,var(--bg)),var(--bg));box-shadow:var(--lift150)}
+.wide .plot150 canvas{height:clamp(350px,31vw,460px)}
+.kicker150{color:var(--p);letter-spacing:.09em;font-size:13px;font-weight:650}
+.density150 .panel150 h2{font-size:clamp(21px,2vw,30px);margin:8px 0;line-height:1.5}
+.density150 .panel150 p{font-size:15px;line-height:1.8;margin:10px 0 18px}
+.panel150 label{display:block;font-weight:650}
+.panel150 output{font:600 18px var(--mono);float:right;color:var(--p)}
+.panel150 input{display:block;width:100%;accent-color:var(--p);height:32px;cursor:ew-resize;margin:0}
+.panel150 small{display:block;font-size:13px;color:var(--muted);line-height:1.7;margin-top:14px}
+.tick150 button{min-height:34px;color:var(--p)}
+.switch150{justify-content:start}
+.switch150 button{padding:9px 18px;border:1px solid var(--fine150);border-radius:8px}
+.switch150 button:last-child{margin-left:auto}
+.density150 button:is(:hover,[aria-pressed=true]){color:var(--bg);background:var(--p)}
+.panel150 .sense150{min-height:3.6em}
+@media(max-width:960px){
+ .duet150 .sampleDoor{gap:9px}
+ .duet150 strong{font-size:12px}
+ .duet150 .sampleDoor small{font-size:12px}
+ #shortcuts{gap:7px}
+}
+@media(max-width:780px){
+ .density150.wide{grid-template-columns:100%;gap:8px}
+ .wide .plot150 canvas{height:clamp(245px,55vw,340px)}
+ .duet150{grid-template-columns:100%;margin-top:8px;gap:10px}
+ .duet150 .sampleDoor{padding:13px 12px}
+ .duet150 .sampleDoor b{font-size:16px}
+ .duet150 .sampleDoor svg{width:19%}
+ .collage150{top:15%;width:16%;max-width:68px}
+ .collage150 svg g:first-child{display:none}
+ #shortcuts a{padding:10px 1px;gap:3px;min-width:0}
+ #shortcuts b{font-size:clamp(10px,2.85vw,13px)}
+ #shortcuts .imprint{width:clamp(30px,10vw,44px)}
+ #shortcuts{gap:5px;padding:15px 0}
+ .lead .hero h1{font-size:clamp(23px,6.6vw,36px)}
+ .lead .wrap{height:266px}
+ .proCover .proArt{width:42%;top:15px}
+ .pocket .caption150,.pocket .edge150 span{display:none}
+ .pocket .edge150{border:0;justify-content:center;padding-top:0;font-size:11px}
+ .pocket .plot150 canvas{height:clamp(108px,29vw,160px);touch-action:pan-y}
+ #matches .hitTitle>span{font-size:11px}
+ .duet150 .sampleDoor small{font-size:12px}
+ .nav150 a{gap:5px;font-size:13px}
+}
+@media(max-width:359px){.duet150 .sampleDoor svg{width:16%}.duet150 .sampleDoor{gap:6px;padding:10px 7px}.nav150 .ico{display:none}}
+@keyframes sparkle150{0%,100%{opacity:.36;transform:scale(.72)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes sway150{0%,100%{rotate:-2deg}50%{rotate:3deg}}
+@keyframes mark150{from{stroke-dashoffset:230}to{stroke-dashoffset:0}}
+@keyframes rise150{from{opacity:0;transform:translateY(9px) scale(.986)}to{opacity:1;transform:none}}
+@keyframes scoop150{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not([data-quiet="1"]) .spark150{animation:sparkle150 4s ease-in-out infinite}
+ body:not([data-quiet="1"]) .rightink .imprint:first-child{animation:sway150 6s ease-in-out infinite;transform-origin:center 14%}
+ body:not([data-quiet="1"]) .hero .stroke path{stroke-dasharray:230;animation:mark150 .95s var(--ease150) backwards}
+ body:not([data-quiet="1"]) :is(#modal[open],#matches:not([hidden]),.nav150,.themelist){animation:rise150 .22s var(--ease150)}
+ body:not([data-quiet="1"]) .duet150 a:hover :is(circle,path){animation:scoop150 .6s ease-in-out}
+ .duet150 svg :nth-child(3n){animation-delay:.11s!important}
+ .duet150 svg :nth-child(3n+1){animation-delay:.22s!important}
+ :is(.mast nav a,.mast .util button,.panel150 button,.nav150 a,#shortcuts a,.duet150 a,.proCards>*,.labGrid>a,.themelist button,.doorlist a,.tries button,.proTry a,.imprint,.search button){transition:background-color .2s,color .2s,box-shadow .25s,translate .3s var(--ease150),rotate .34s var(--ease150),scale .24s var(--ease150)}
+ @media(hover:hover){
+  :is(.mast nav a,.mast .util button,.tries button,.proTry a,.themelist button):hover{translate:0 -2px}
+  :is(#shortcuts a,.duet150 a,.labGrid>a):hover{translate:0 -4px;box-shadow:var(--lift150);border-color:var(--mark)}
+  .proCards>*:hover{translate:0 -4px;background:var(--wash)}
+  :is(#shortcuts,.themelist,.doorlist,.labGrid)>*:hover .imprint{rotate:-8deg;scale:1.1}
+ }
+ :is(.mast button,.nav150 a,.proCards>*,#shortcuts a,.duet150 a,.doorlist a,.search button,.panel150 button):active{scale:.97;translate:0 1px}
+}
+body[data-quiet="1"] *,body[data-quiet="1"] *:before,body[data-quiet="1"] *:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}
+
+.peak150{display:block;margin-top:7px;font:500 12px var(--sans);color:var(--muted)}
+.panel150 input[type=range]{margin-top:4px}
+body.professional.night input::placeholder{color:var(--muted);opacity:1}
+body.night .mast .brand svg [stroke="#174870"]{stroke:#a3d3ff}
+body:not(.professional) .artplace .imprint{mask-image:radial-gradient(ellipse closest-side,black 85%,transparent 111%)}
+body .atlas .atlasStop:focus-visible .ringMark{outline:2px solid var(--hue);outline-offset:3px}
+@keyframes wing150{0%,68%,100%{translate:0 0}73%{translate:-3px -13px}78%,87%{translate:-8px 0}92%{translate:-4px -8px}}
+@keyframes breeze150{0%,100%{rotate:-1.35deg}50%{rotate:1.85deg}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .birdArt{animation:wing150 7s ease-in-out infinite}
+ body[data-quiet="0"] .frond150{animation:breeze150 5.7s var(--wait) ease-in-out infinite}
+ body[data-quiet="0"] .roadDetail{animation:rise150 .28s var(--ease150)}
+}
+@media(max-width:780px){
+ .duet150 .sampleDoor small{font-size:clamp(11px,3.04vw,13px)}
+ .duet150 .sampleDoor svg{width:16%}
+ .sampleDoor strong{font-size:11px}
+}
+@media(max-width:355px){
+ .duet150 .sampleDoor strong{display:none}
+ .duet150 .sampleDoor svg{width:21%}
+}
+
+
+/* 图形索引与工作台 */
+.rzAtlasTools,.rzSplitTools,.rzAtlasTools label,.rzAtlasTools [role=group],.rzSplitTools [role=group]{
+ display:flex;align-items:center;gap:10px
+}
+.rzAtlasTools{margin:22px 0 9px;flex-wrap:wrap}
+dialog .rzAtlasTools{margin-top:0}
+.rzAtlasTools h2{margin:0 auto 0 0}
+.rzAtlasTools label{padding:0 12px;border:1px solid var(--rule);border-radius:9px;min-width:0;color:var(--muted);background:var(--bg);height:42px}
+.rzAtlasTools label:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--wash);color:var(--accent)}
+.rzAtlasTools label input{font:inherit;font-size:15px;border:0;outline:none;background:none;min-width:0;width:208px;padding:0;line-height:1.55;color:var(--ink)}
+.rzAtlasTools label svg{flex-shrink:0}
+.rzAtlasTools [role=group],.rzSplitTools [role=group]{border:1px solid var(--rule);border-radius:9px;gap:1px;padding:3px;background:var(--bg)}
+.rzAtlasTools button,.rzSplitTools button{display:grid;place-items:center;padding:0 10px;height:34px;border-radius:6px;color:var(--muted);font-size:14px}
+.rzAtlasTools button[aria-pressed=true],.rzSplitTools button[aria-pressed=true]{background:var(--accent);color:#fff}
+.rzAtlasTools button:hover:not([aria-pressed=true]),.rzSplitTools button:hover:not([aria-pressed=true]){background:var(--wash)}
+.catalogue{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.catalogue .intent{margin:0 0 22px;gap:1px 6px;border:none}
+.catalogue .intent button{padding:9px 13px;font-size:15px;font-weight:500;border-radius:7px}
+.catalogue .intent button[aria-pressed=true]{background:var(--wash);box-shadow:none;font-weight:650;color:var(--accent)}
+.rzAtlasCount{margin:0 0 22px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rzAtlasTools,.catalogue .tiles,.rzAtlasEmpty{grid-column:1/-1}
+.rzAtlasEmpty{padding:36px 0;text-align:center;color:var(--muted)}
+.rzAtlasEmpty button{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.catalogue .specimen{min-width:0;position:relative}
+.catalogue .specimen img{border-radius:9px;box-shadow:0 3px 5px #332a1404}
+.catalogue .specimen strong{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:20px}
+.catalogue .specimen strong::after{content:"↗";color:var(--accent);font:normal 17px/1 sans-serif;opacity:.55}
+.catalogue .specimen small{display:block;line-height:1.65}
+.catalogue .specimen:is(:hover,:focus-visible) img{box-shadow:0 5px 14px #24241a12;border-color:var(--accent)}
+.catalogue .specimen:is(:hover,:focus-visible) strong{color:var(--accent)}
+.catalogue .specimen:is(:hover,:focus-visible) strong::after{opacity:1;transform:translate(2px,-2px)}
+.rzAtlasList .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%}
+.rzAtlasList .specimen{display:grid;grid-template-columns:110px 1fr;grid-template-rows:auto auto;padding:14px 0;gap:4px 18px;border-top:1px solid var(--rule)}
+.rzAtlasList .specimen strong{align-self:end;margin:0}
+.rzAtlasList .specimen img{grid-row:1/3;align-self:center;padding:3px}
+.rzAtlasList .specimen small{align-self:start}
+.workshop .rplot img{cursor:zoom-in}
+.workshop .rplot{border-radius:7px;box-shadow:0 6px 22px #3524190b}
+.workshop .proofTools [data-proof="compare"]{font-weight:600}
+.workshop .proofTools button:last-child{background:var(--accent);color:white}
+.workshop .proofTabs{padding:4px;background:var(--wash);border:1px solid var(--rule);border-radius:9px}
+.workshop .proofTabs button{border-radius:6px;padding:8px 3px}
+.workshop .proofTabs button[aria-pressed=true]{box-shadow:0 1px 4px #321c1214;background:var(--bg)}
+.workshop .proof .colsets button[aria-pressed=true]{outline-color:var(--accent)}
+.workshop .proof :is(.selectBar,.proofTabs) button:not([aria-pressed=true]):hover{color:var(--accent);background:var(--wash)}
+.rzPin{display:none}
+.rzSplitTools{justify-content:space-between;margin-bottom:15px;flex-wrap:wrap}
+.rzSplitTools span{font-size:13px;color:var(--muted)}
+.proofPair img{background:white;border:1px solid var(--rule);border-radius:5px}
+.proofPair.rzSplit{grid-template-columns:minmax(0,1fr);position:relative;max-width:min(100%,94vh);margin-inline:auto;isolation:isolate}
+.proofPair.rzSplit>div{grid-area:1/1;font-size:14px;color:var(--muted);line-height:26px}
+.proofPair.rzSplit>div:nth-child(2){text-align:right}
+.proofPair.rzSplit img{aspect-ratio:1.5;object-fit:contain;margin-top:8px;pointer-events:none;user-select:none}
+.proofPair.rzSplit>div:nth-child(2) img{clip-path:inset(0 0 0 var(--rz-cut))}
+.proofPair .rzDivider{position:absolute;inset:34px 0 0;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.rzDivider input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}
+.rzDivider::after,.rzDivider span{content:"";position:absolute;left:var(--rz-cut);background:var(--accent);box-shadow:0 0 0 1px #ffffff90}
+.rzDivider::after{width:2px;top:0;bottom:0;transform:translateX(-50%)}
+.rzDivider span{display:grid;place-items:center;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:50%;color:white;font-size:22px;z-index:1}
+.rzDivider:focus-within span{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:850px){
+ .catalogue .intent{gap:3px;margin-bottom:14px}
+ .catalogue .intent button{padding:9px 10px;font-size:14px}
+ .rzAtlasCount{margin-bottom:14px}
+ .rzAtlasList .tiles{grid-template-columns:minmax(0,1fr)}
+ .rzAtlasList .specimen{grid-template-columns:95px minmax(0,1fr);gap:4px 12px}
+ .workshop .proof{position:relative}
+ .workshop .proof>.linehead{margin-bottom:12px}
+ .workshop .proof .proofTabs{margin-top:8px}
+ .workshop .proof>.linehead+.proofTabs{margin-top:54px}
+ main[data-rz-pin=true] .workshop .proof>.linehead+.proofTabs{margin-top:calc(54px + min(25vh,195px))}
+ .rzPin{display:block;position:sticky;top:0;z-index:4;background:var(--bg);border-radius:7px;margin:0 0 8px;box-shadow:0 0 0 1px var(--rule)}
+ .rzPin button:first-child{display:block;width:100%;color:var(--accent);font-size:14px;line-height:34px}
+ .rzPin button:last-child:not([hidden]){display:block;width:100%;background:white;border-radius:0 0 7px 7px}
+ .rzPin img{display:block;margin:auto;width:100%;height:min(25vh,195px);object-fit:contain}
+}
+@media(max-width:660px){
+ .rzAtlasTools{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:14px}
+ .rzAtlasTools h2{grid-column:1/-1}
+ .rzAtlasTools label input{font-size:16px;width:100%}
+ .catalogue .intent{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+ .catalogue .intent button{padding:10px 0}
+ .rzAtlasCount{grid-row:1;grid-column:2;align-self:start;margin-top:20px;pointer-events:none}
+ .rzAtlasTools{grid-row:1}
+ dialog .rzAtlasCount{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .catalogue .specimen strong{font-size:17px}
+ .catalogue .specimen small{font-size:13px}
+ .rzSplitTools{gap:6px}
+ .rzDivider span{left:clamp(8px,var(--rz-cut),100% - 8px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .catalogue .specimen img,.catalogue .specimen strong::after,.catalogue .intent button,.workshop .proof :is(.proofTabs,.selectBar,.colsets) button,.rzAtlasTools button,.rzSplitTools button{transition:color .18s,background-color .18s,border-color .18s,transform .2s,opacity .18s,box-shadow .2s}
+ .workshop .proof .colsets button:hover{transform:translateY(-2px)}
+ .workshop .proof button:active,.catalogue .intent button:active{transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce){.catalogue .specimen img,.catalogue .specimen strong::after{transform:none!important;transition:none}}
+
+
+.night :is(.rzAtlasTools,.rzSplitTools) button[aria-pressed=true],.night .rzDivider span,.night .workshop .proofTools button:last-child{color:var(--bg)}
+body[data-quiet="1"] .catalogue .specimen :is(img,strong)::after,body[data-quiet="1"] .catalogue .specimen img{transition:none;transform:none}
+
+/* Reader. Keep the gutter, code and reference sheet on a shared visual axis. */
+.rx{--rxTint:color-mix(in srgb,var(--p) 9%,transparent);--rxLight:color-mix(in srgb,var(--p) 4%,var(--card));--rxLine:color-mix(in srgb,var(--p) 18%,var(--card))}
+.rx :is(.rlist,.rinfo,.rsrc){scrollbar-color:color-mix(in srgb,var(--p) 30%,transparent) transparent}
+.rx .rtitle small{margin-left:auto;color:var(--muted);font-size:12px}
+.rx .rlist button{border-radius:7px}
+.rx .rlist .chosen{box-shadow:inset 3px 0 var(--p);background:linear-gradient(105deg,var(--rxTint),transparent)}
+.rx .rlist .chosen small{color:var(--p)}
+.rx .rlist .rxPreview:not(.chosen),.rx .rword.rxPreview:not(.chosen){background:var(--rxTint);box-shadow:0 0 0 1px var(--rxLine)}
+.rx .rline{position:relative}
+.rx .rline.chosen{background:linear-gradient(92deg,var(--rxTint),var(--rxLight));box-shadow:none}
+.rx .rsrc{position:relative;padding-bottom:calc(var(--rxCover,0px) + 56px)}
+.rx .rxRail{position:absolute;left:0;top:0;pointer-events:none;width:4px;border-radius:0 6px 6px 0;background:var(--p)}
+.rx .rline .ln{font-variant-numeric:tabular-nums}
+.rx .rlocate{padding:5px 10px;border-radius:6px;color:var(--p);background:var(--rxTint);font-variant-numeric:tabular-nums}
+.rx .rhead .ico:not(:disabled):hover,.rx .rsub .segments button:not(.is):hover{background:var(--rxTint)}
+.rx .rsub .segments{border:1px solid var(--edge);background:var(--rxLight);border-radius:9px}
+.rx .rsub .segments button.is{border-radius:6px}
+.rx .grip:hover,.rx .grip:focus-visible{background:var(--rxLine)}
+.rx .rfile .rxSearch{display:inline-flex;align-items:center;gap:6px;min-height:32px;justify-content:center;padding:2px 8px;border-radius:6px;font:13px var(--sans);color:var(--p);background:var(--rxLight);border:1px solid var(--edge)}
+.rx .rfile .rxSearch svg{display:block}
+.rx .rfile .rxSearch small{font-size:12px;color:var(--muted);border-left:1px solid var(--edge);padding-left:6px}
+.rx .rfile .rxSearch:hover,.rx .rfile .rxSearch[aria-expanded=true]{background:var(--wash);border-color:var(--p)}
+.rx.rxFinding .rhint{display:none}
+.rx #rxSeek:not([hidden]){display:flex;flex:none;align-items:center;background:var(--rxLight);padding:6px 12px;gap:6px;font:14px var(--sans);border-block-end:1px solid var(--edge);color:var(--p)}
+.rx #rxSeek input{flex:1;min-width:0;outline:none;color:var(--ink);background:var(--card);border:1px solid var(--edge);height:35px;padding-inline:9px;border-radius:6px;font:inherit}
+.rx #rxSeek input:focus{border-color:var(--p);box-shadow:0 0 0 3px var(--rxTint)}
+.rx #rxSeek button{height:32px;width:32px;display:grid;place-items:center;border-radius:5px}
+.rx #rxSeek button:disabled{opacity:.34}
+.rx #rxSeek button:not(:disabled):hover{background:var(--rxTint)}
+.rx #rxSeek output{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rx .rsrc .rxMatch .ln{color:var(--warm);opacity:1;font-weight:650}
+.rx .rsrc .rxMatch::before{position:absolute;content:"";background:var(--warm);border-radius:50%;width:5px;height:5px;left:8px;top:1.05em}
+.rx .rsrc .rxHere{background:color-mix(in srgb,var(--warm) 10%,transparent);outline:1px solid color-mix(in srgb,var(--warm) 45%,transparent);outline-offset:-1px}
+.rx .rxHandle{display:none}
+@container rf (max-width:540px){.rx .rfile .rxSearch small{display:none}}
+@container rf (max-width:465px){.rx .rfile .rxSearch span{display:none}.rx .rfile .rxSearch{width:31px;padding:0;flex:none}}
+@container rf (max-width:380px){.rx .rfile b{display:none}.rx .rfile>div button svg{display:none}.rx .rfile>div{gap:8px;font-size:12px}}
+@media(max-width:860px){
+  .rx.rxFloat:not(.rxMin) .rhint{display:none}
+  .rx.rxFloat .rins{height:min(var(--rxSheet,min(640px,64dvh)),90dvh);overflow:hidden;border-radius:19px 19px 12px 12px;bottom:max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 32px rgba(25,44,45,.12),0 4px 10px rgba(25,44,45,.12)}
+  .rx.rxFloat .rhead{height:40px;padding-bottom:6px}
+  .rx.rxFloat .rxHandle{display:grid;place-items:center;width:100%;height:25px;flex:none;cursor:ns-resize;touch-action:none;background:var(--card)}
+  .rx .rxHandle::before{content:"";width:48px;height:5px;border-radius:6px;background:color-mix(in srgb,var(--muted) 48%,transparent)}
+  .rx .rxHandle:active::before{background:var(--p)}
+  .rx.rxFloat .rorig:not(:empty){font-size:12px;scrollbar-width:thin}
+  .rx.rxFloat:not(.rxMin) .rworkspace:after{background:linear-gradient(transparent 8%,rgba(24,40,40,.10) 56%)}
+  .rx .rhead .ico{width:32px;height:32px}
+  .rx #rxSeek input{font-size:16px}
+  .rx #rxSeek input::placeholder{font-size:13px}
+}
+@media(max-width:450px){
+  .rx #rxSeek:not([hidden]){padding:5px 7px;gap:3px}
+  .rx #rxSeek>svg{display:none}
+  .rx #rxSeek button{width:29px}
+  .rx .rfile{gap:7px;padding-inline:10px}
+  .rx .rfile .rxSearch span,.rx .rfile .rxSearch small{display:none}
+  .rx .rsrc .rxMatch::before{left:3px;width:3px;height:3px}
+  .rx.rxFloat .rins{right:5px;width:calc(100% - 10px)}
+  .rx.rxMin .ropen{font-size:12px;max-width:68vw;overflow-wrap:anywhere;right:10px;bottom:58px;padding:8px 13px}
+}
+@media(max-width:860px) and (max-height:500px){
+  .rx.rxFloat .rxHandle{height:18px}
+  .rx.rxFloat .rins{height:90dvh}
+}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.still) .rx .rxRail{transition:transform .29s cubic-bezier(.18,.82,.28,1),height .15s ease-out}
+  body:not(.still) .rx :is(.rlist button,.rhead button,.rxSearch,.rxHandle::before,.rfile>div button){transition:background-color .16s,color .16s,box-shadow .16s}
+  body:not(.still) .rx .rword.chosen{animation:rxMark .44s ease-out}
+  body:not(.still) .rx :is(.rinfo h2,.rinfo h2+p,#rxSeek:not([hidden])){animation:rxRead .23s cubic-bezier(.22,.77,.24,1)}
+  @media(max-width:860px){
+    body:not(.still) .rx.rxFloat .rins:not(.rxDragging){transition:height .26s cubic-bezier(.2,.8,.27,1)}
+    body:not(.still) .rx.rxFloat .rins{animation:rxLift .24s cubic-bezier(.22,.77,.24,1)}
+  }
+}
+@keyframes rxLift{from{opacity:.5;transform:translateY(20px)}}
+@keyframes rxRead{from{opacity:.45;transform:translateY(4px)}}
+@keyframes rxMark{0%{outline:2px solid var(--p);outline-offset:1px}100%{outline:2px solid transparent;outline-offset:7px}}
+
+/* Course itinerary */
+.campus .plantabs{gap:clamp(12px,3vw,40px);margin-top:22px}
+.campus .plantabs .tab{position:relative;box-shadow:none}
+.campus .tab.sel:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--accent);border-radius:6px}
+.campus .way{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;margin:18px 0 28px;padding:22px 3% 16px;border-radius:9px;box-shadow:0 1px 1px #33260d0b,0 5px 12px #4a350a06}
+.campus .way h2{font-size:clamp(21px,2.1vw,28px);margin:5px 0 7px;line-height:1.4}
+.campus .way p{margin:0;line-height:1.65;font-size:15px}
+.campus .way small{font-size:13px;letter-spacing:.02em}
+.campus .way .primarybtn{justify-self:start}
+.campus .rzTrail{grid-column:1/-1;height:auto;display:block}
+.rzStages{display:grid;align-items:center;gap:1px 0}
+.rzStages .rzPin{position:relative;display:grid;place-items:center;padding:0;background:transparent;color:var(--muted);height:46px;min-width:0;border:0;box-shadow:none}
+.rzPin:before,.rzPin:after{content:"";position:absolute;width:50%;top:50%;border-top:1px dashed var(--accent);opacity:.5}
+.rzPin:before{left:0}
+.rzPin:after{right:0}
+.rzPin.rzRowStart:before,.rzPin.rzRowEnd:after{display:none}
+.rzPin span{z-index:1;position:relative;display:grid;place-items:center;font:600 13px/1 var(--mono);border:1px solid var(--rule);background:var(--bg);width:31px;height:31px;border-radius:50%}
+.rzPin.rzComplete span{color:var(--accent);border-color:var(--accent)}
+.rzPin:is(:hover,:focus-visible) span{color:var(--accent);border-color:var(--accent);box-shadow:0 2px 8px #182b2f1c}
+.rzPin[aria-current] span{background:var(--accent);color:var(--bg);border-color:var(--accent);outline:1px solid var(--accent);outline-offset:3px}
+.rzLandmark{font-size:14px;line-height:1.6;text-align:center;color:var(--accent);padding:6px 0 0}
+.rzCourseLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:4%;align-items:start}
+.rzStudyLinks{border-left:1px solid var(--rule);padding-left:8%}
+.rzStudyLinks h2{font-size:18px;margin:10px 0 3px}
+.rzStudyLinks .schoolDoors{display:block}
+.rzStudyLinks .deskCall a{gap:10px}
+.rzStudyLinks .deskCall .imprint{width:43px;flex:none}
+.rzStudyLinks .deskCall small,.rzStudyLinks .practiceSpot small{font-size:13px;text-wrap:pretty;line-height:1.6}
+.rzStudyLinks .practiceSpot{border-top:0;margin:0}
+.rzStudyLinks .practiceSpot .linkrow{gap:2px 14px;justify-content:flex-start}
+.rzStudyLinks .lessonBid{display:grid;gap:8px;margin:0;border-top:0;font-size:14px}
+.rzStudyLinks .lessonBid a{justify-content:space-between;padding-block:4px}
+.campus .chapter{scroll-margin-top:26px}
+.campus .chapter summary{position:relative;gap:14px}
+.campus .chapter summary:after{content:"";height:2px;position:absolute;left:0;bottom:0;width:var(--chapter-done,0%);background:var(--accent)}
+.campus .chapter[open] summary h3{color:var(--accent)}
+.campus .chapter summary h3{margin-bottom:3px}
+.campus .chapter .chapters{margin:0 38px 16px 62px;border-left:1px solid var(--rule);padding-left:32px}
+.campus .chapter .chapters .linkrow{position:relative}
+.campus .chapter .chapters .linkrow:before{content:"";position:absolute;top:calc(50% - 4px);left:-37px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--accent)}
+.campus .chapter .chapters .linkrow:is(:hover,:focus-visible):before{background:var(--accent)}
+.professional .campus .way{border-radius:4px;box-shadow:none;background:var(--wash)}
+.professional .rzPin:before,.professional .rzPin:after{border-top-style:solid}
+.professional .rzPin span{border-radius:4px}
+@media(max-width:940px){
+ .rzCourseLayout{display:block}
+ .rzStudyLinks{padding:0;border:none;margin-top:26px}
+ .rzStudyLinks .schoolDoors{display:grid}
+ .campus .chapter .chapters{margin:0 10px 12px 20px;padding-left:21px}
+ .campus .chapter .chapters .linkrow:before{left:-26px}
+}
+@media(max-width:760px){
+ .campus .plantabs{gap:0}
+ .campus .way{grid-template-columns:minmax(0,1fr);gap:10px;padding:15px 14px;margin:14px 0}
+ .campus .way .primarybtn{padding:9px 16px;font-size:14px}
+ .campus .way p{font-size:14px}
+ .campus .chapter summary{gap:8px}
+ .rzLandmark{font-size:13px}
+}
+.rzReadLine{position:fixed;inset:0 0 auto;height:3px;z-index:33;background:var(--accent);pointer-events:none;transform-origin:left;transform:scaleX(0)}
+.lesson .rail{scroll-snap-type:x proximity;scrollbar-width:thin}
+.lesson .rail a{scroll-snap-align:center;min-height:44px}
+.lesson .rail a.active{position:relative}
+.lesson .rail a.active em{background:var(--accent);color:var(--bg);min-width:30px;padding:3px 6px;border-radius:5px;text-align:center}
+.lesson .rail a:is(:hover,:focus-visible){color:var(--accent)}
+.lesson .prose h2,.lesson .work h2{line-height:1.45}
+.lesson .spread .prose p{line-height:1.95;text-wrap:pretty}
+.lesson .lessonend{padding:16px 0;border-block:1px solid var(--rule)}
+.refpage .rzArgDock{display:flex;gap:8px;align-items:stretch;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+.refpage .rzArgDock .findR{flex:1;min-width:0;margin:0}
+.refpage .rzArgIndex{font:inherit;font-size:14px;color:var(--accent);background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:6px;max-width:36%}
+.refpage .arg{scroll-margin-top:76px}
+.refpage .arg:not(.focused)>summary{padding-inline:9px;gap:8px}
+.refpage .arg>summary code{overflow-wrap:anywhere;min-width:0}
+.refpage .arg>summary small{min-width:0}
+.refpage .arg>summary .ico{flex:none}
+.refpage .arg[open]:not(.focused)>summary{background:var(--wash);box-shadow:inset 3px 0 var(--accent)}
+.refpage .argbody{padding-inline:9px}
+.refpage .choice button:is(:hover,:focus-visible){background:var(--wash)}
+@media(max-width:760px) {
+ .lesson .rail a{min-width:38px}
+ .lesson .rail a.active{flex:none}
+ .lesson .rail a.active span{max-width:52vw;white-space:normal;line-height:1.5}
+ .refpage .rzArgIndex{font-size:16px;max-width:34%;padding:4px}
+ .refpage .rzArgDock .findR{padding-inline:6px}
+ .refpage .rzArgDock .findR input{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .campus .tab.sel:after{animation:rzSweep .28s ease-out}
+ .rzPin span{transition:transform .18s ease,border-color .16s,background-color .16s}
+ .rzPin:hover span,.rzPin:focus-visible span{transform:translateY(-3px)}
+ .rzPin:active span{transform:scale(.95)}
+ .rzPin{animation:rzLeaf .25s both ease-out;animation-delay:calc(var(--seq) * 18ms)}
+ .campus .chapter summary .imprint,.campus .chapter summary>.ico,.refpage .arg>summary .ico,.campus .chapters .linkrow:before,.lesson .rail em{transition:transform .24s ease-out}
+ .campus .chapter summary:hover .imprint{transform:rotate(-6deg)}
+ .campus .chapter .chapters .linkrow:hover:before{transform:scale(1.3)}
+ .campus .chapter[open] .chapters,.lesson .feedback:not(:empty),.lesson details[open]>:not(summary),.refpage .arg[open]>.argbody,.refpage .trialrun:not([hidden]){animation:rzLeaf .24s ease-out}
+ .lesson .rail a:hover em{transform:translateY(-2px)}
+ .refpage .arg>summary,.refpage .choice button{transition:background-color .18s}
+ @keyframes rzLeaf{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+ @keyframes rzSweep{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+}
+.rzStudyLinks .practiceSpot .linkrow{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.rzStudyLinks .practiceSpot .linkrow small{display:block;grid-column:1;max-width:none;text-align:left;margin:0}
+.rzStudyLinks .practiceSpot .linkrow .ico{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+.rzStudyLinks .lessonBid a{display:flex;align-items:center;gap:8px}
+.refpage .argbody{padding-top:12px}
+.rzLandmark:after{content:'点编号跳转';color:var(--muted);font-size:12px;margin-left:1em;display:inline-block}
+.rzSprig{display:none}
+body:not(.professional) .rzRoomy .rzPin:not(.rzRowEnd) .rzSprig{display:block;position:absolute;right:0;top:50%;color:var(--accent);opacity:.8;transform:rotate(-6deg);pointer-events:none}
+.rzSprig:before,.rzSprig:after{content:'';position:absolute;width:11px;height:6px;bottom:0;background:currentColor;transform-origin:0 100%;border-radius:100% 0;transform:rotate(-15deg)}
+.rzSprig:before{transform:scaleX(-1) rotate(-36deg);opacity:.66}
+.rzRoomy .rzPin:nth-child(2n) .rzSprig{rotate:180deg}
+@media(prefers-reduced-motion:no-preference){
+ .rzRoomy .rzPin .rzSprig{transition:transform .24s ease-out}
+ body:not(.professional) .rzRoomy .rzPin:hover .rzSprig{transform:rotate(12deg) scale(1.28)}
+}
+
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook">
 <svg viewBox="0 0 340 192" aria-hidden="true" fill="none" stroke="#463a31" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1986,4 +2433,4 @@ body:not(.professional) .rx.rxFloat .rins,body:not(.professional) .rx.rshow .rin
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app149.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app150.js"></script></body></html>
