@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" id="tint154" content="#fffdf6"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="15.4"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" id="tint154" content="#fffdf6"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="15.5"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
 <script>
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
@@ -3784,6 +3784,62 @@ body #content .rx .rtry button small{color:color-mix(in srgb,var(--q) 85%,var(--
 @media(max-width:520px){body .shelf152{gap:10px 14px}body .shelf152 .resume152{flex:1 0 calc(100% - 50px)}}
 body #content .rx .rword.rarg.positional.rstr:not(.chosen){color:var(--teal)}
 
+</style><style>
+#content .try155{margin:20px 0;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--card);text-align:left;min-width:0}
+.try155>summary{position:relative;display:grid;gap:4px;padding:16px 44px 16px 18px;cursor:pointer;list-style:none;background:linear-gradient(106deg,var(--wash),var(--card));box-shadow:inset 4px 0 var(--q)}
+.try155>summary::-webkit-details-marker{display:none}
+.try155>summary:after{content:"+";position:absolute;right:16px;top:calc(50% - 18px);font:26px/36px var(--mono);color:var(--p)}
+.try155[open]>summary:after{content:"−"}
+.try155>summary small,.try155 .jump155{font:600 14px/1.6 var(--mono);color:var(--p)}
+.try155>section{padding:10px clamp(12px,2vw,23px) 18px;overflow-wrap:anywhere}
+.try155 p{font-size:var(--readsize);margin:10px 0;line-height:var(--leading)}
+.pick155{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 0}
+.pick155 button{border:1px solid var(--rule);font:14px/1.5 var(--mono);padding:7px 10px;border-radius:5px;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.pick155 button:hover{border-color:var(--p)}
+#content .pick155 [aria-pressed=true]{background:var(--p);color:var(--card)}
+.read155{padding:14px;background:var(--wash);border-radius:6px}
+.read155 pre{margin:10px 0;overflow:auto;font:14px/1.65 var(--mono);color:var(--ink);white-space:pre}
+.read155 small{color:var(--q);font-weight:600}
+.read155 p{margin-bottom:0;border-top:1px solid var(--rule);padding-top:10px}
+.try155 .why155{margin-top:16px}
+.bay154 .scene155{width:100%;height:100%;inset:0}
+.bay154 .wing155{bottom:0;width:min(24%,405px);height:95%}
+.bay154 .paper155{filter:drop-shadow(1px 4px 2px #1824392d)}
+body .lead button.post155{top:9%;right:1%;width:auto;display:flex;align-items:center;gap:6px;padding:6px 10px;transform:none;font:600 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:6px;box-shadow:0 3px 0 #20324517;pointer-events:auto;z-index:3}
+body .post155 .note152{position:static;display:inline;transform:none;transition:transform .3s}
+body .post155:hover{color:var(--p);border-color:currentColor}
+body .lead .post155:hover .note152{transform:translateY(-4px)}
+body[data-season="0"] .lead{background:radial-gradient(ellipse at 50% 45%,#fffdf5 10%,transparent 69%),linear-gradient(#95c6ed,#e2eff2)}
+body[data-season="6"] .lead{background:radial-gradient(ellipse 45% 69% at 50% 47%,#fff9ed 30%,#f2dfec 69%,transparent 100%),linear-gradient(#8668bc,#edcae6)}
+body[data-season="6"] .bay154 .west154{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .turn155{animation:turn155 24s linear infinite}
+ body[data-quiet="0"] .swing155{animation:swing155 5s ease-in-out infinite alternate}
+ body[data-quiet="0"] .rail155{animation:rail155 28s linear infinite}
+}
+@keyframes turn155{to{transform:rotate(360deg)}}
+@keyframes swing155{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes rail155{from{transform:translateX(-1160px)}to{transform:translateX(1580px)}}
+@media(max-width:1000px){.bay154 .wing155{width:23%}body .lead button.post155{top:6%;right:0;font-size:12px}}
+@media(max-width:760px){
+ .bay154 .wing155{width:clamp(90px,25%,122px);height:35%}
+ body .lead button.post155{top:4%;padding:4px 6px;gap:3px;font-size:11px}
+ body .lead .post155 svg{width:23px;height:21px}
+ .bay154 .scene155{height:74%;top:auto}
+}
+@media(max-width:490px){body .lead .post155 span{display:none}body .lead button.post155{padding:6px 9px}.bay154 .wing155{width:26%;height:31%}}
+body .lead button.post155{aspect-ratio:auto;translate:none;min-height:36px}
+body .lead button.post155 .note152{position:static;transform:none;transition:transform .3s}
+body .lead button.post155:is(:focus-visible,:hover) .note152{transform:translateY(-3px)}
+.field155,body:not([data-journal="0"]) .etch154 .f0{display:none}
+body[data-journal="1"] .etch154 .f1,body[data-journal="2"] .etch154 .f2,body[data-journal="3"] .etch154 .f3{display:inline}
+body[data-journal="1"] .etch154:before{background-size:23px 23px}
+body[data-journal="2"] .etch154:before{background-image:linear-gradient(100deg,#e8dafe14 1px,transparent 1px),linear-gradient(#e8dafe14 1px,transparent 1px);background-size:30px 30px}
+body[data-journal="3"] .etch154:before{background-size:9px 9px;opacity:.43}
+@media(prefers-reduced-motion:reduce){body .lead button.post155 .note152{transition:none}}
+body[data-quiet="1"] .lead button.post155 .note152{transition:none}
+#content .try155 .read155 pre{background:var(--card);color:var(--ink);padding:12px;max-width:100%;border-radius:6px;text-align:left;overflow:auto}#content .try155 .read155 small{color:var(--ink)}
+
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook"><svg class="bootGraph154" viewBox="0 0 284 128" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
  <path opacity=".32" stroke-dasharray="1 4" d="M4 109h276M4 81h276M4 53h276M4 25h276M38 12v106m36-106v106m36-106v106m36-106v106m36-106v106m36-106v106m36-106v106"/>
@@ -3823,4 +3879,4 @@ body #content .rx .rword.rarg.positional.rstr:not(.chosen){color:var(--teal)}
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app154.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app155.js"></script></body></html>
