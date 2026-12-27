@@ -432,3 +432,27 @@ th:first-child{text-align:left}
 .reviewStrip #liveRound{color:var(--light);background:var(--green)}
 .reviewStrip #recall{margin-left:auto;background:none;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:500px){.reviewStrip{gap:4px}.reviewStrip button{font-size:12px;padding:6px}}
+
+/* A change of edition leaves the survey and colour keys intact. */
+:root:not(.professional){
+ --ink:var(--print);--muted:color-mix(in srgb,var(--print) 70%,#9c948b);
+ --desk:color-mix(in srgb,var(--sky) 38%,var(--page));--light:color-mix(in srgb,var(--bg) 30%,#fff);
+ --line:color-mix(in srgb,var(--print) 18%,transparent);--tape:var(--sun)
+}
+html:not(.professional) body{background:radial-gradient(ellipse at 11% 11%,color-mix(in srgb,var(--foam) 49%,transparent),transparent 52%),radial-gradient(ellipse at 92% 82%,var(--haze),transparent 65%),var(--desk)}
+html.professional{
+ --page:var(--sheet);--green:var(--link);--desk:color-mix(in srgb,var(--link) 12%,var(--sheet));--ink:var(--mainInk);--muted:color-mix(in srgb,var(--mainInk) 72%,#c1c4cb);--warm:var(--note)!important;--back:var(--bright);--mark:var(--lit)!important;--light:white;
+ --accent:var(--green)!important;--wash:color-mix(in srgb,var(--green) 8%,var(--page))
+}
+html.professional.night{
+ --page:color-mix(in srgb,var(--deep) 40%,#1a2430);--desk:color-mix(in srgb,var(--deep) 40%,#080f16);--light:color-mix(in srgb,var(--deep) 45%,#242f3c);--ink:#f3f7fa;--muted:#bdcdda;--green:var(--lit);--warm:#ffbb80!important;--back:var(--link)
+}
+html.professional header{position:relative}
+html.professional .sleeve{border-top:3px solid var(--green);border-radius:8px}
+html .journals154 button i{border-radius:50%}
+html.professional :is(button,input,select):focus-visible{outline:2px solid var(--green);outline-offset:3px}
+html.professional #prefs .journals154{gap:8px}
+html.professional #prefs .journals154 button{border-radius:6px;position:relative;display:block;overflow:hidden;color:var(--ink);background:var(--light);padding:0 0 7px}
+html.professional #prefs .journals154 button i{width:100%;height:32px;border-radius:0;margin:0 0 6px;background:repeating-radial-gradient(ellipse at 90% 130%,transparent 0 3px,var(--page) 3.5px 4px,transparent 4.5px 6px),var(--color);transform:none}
+html.professional #prefs .journals154 button[aria-pressed=true]{outline:2px solid var(--green);outline-offset:1px;box-shadow:none}
+html.professional #prefs .journals154 button[aria-pressed=true]:after{content:"✓";position:absolute;top:5px;left:5px;background:var(--light);color:var(--ink);font-size:12px;line-height:16px;width:16px;height:16px;border-radius:50%}

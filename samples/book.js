@@ -31,7 +31,7 @@ const book=(()=>{
   const row=(key,title,items,active)=>'<div class="options"><span>'+title+'</span>'+items.map((item,i)=>'<button data-name="'+key+'" data-val="'+i+'" aria-pressed="'+(active===i)+'">'+item+'</button>').join('')+'</div>'
   dialog.innerHTML='<div class="bar"><h2 id="prefsHeading">外观与动效</h2><button aria-label="关闭" data-close>'+icon('close')+'</button></div>'+
    row('professional','模式',['手绘','专业'],+pro)+
-   (pro?row('night','配色',['日间','深色'],+html.classList.contains('night')):'<div class="chips">'+RZEdition.themes.map(([name,,a,p,b],i)=>'<button data-name="theme" data-val="'+i+'" aria-pressed="'+(+html.dataset.season===i)+'" style="--color:#'+a+';--page:#'+p+';--spot:#'+b+'"><i></i>'+name+'</button>').join('')+'</div>'+row('paper','纸张',['无纹','细纹','粗纹'],+html.dataset.stock))+
+   (pro?row('night','明暗',['日间','深色'],+html.classList.contains('night'))+'<div class="chips journals154">'+RZEdition.journals.map(([name,a,,b,,,c],i)=>'<button data-name="journal" data-val="'+i+'" aria-pressed="'+(+html.dataset.journal===i)+'" style="--color:#'+a+';--page:#'+c+';--spot:#'+b+'"><i></i>'+name+'</button>').join('')+'</div>':'<div class="chips">'+RZEdition.themes.map(([name,,a,p,b],i)=>'<button data-name="theme" data-val="'+i+'" aria-pressed="'+(+html.dataset.season===i)+'" style="--color:#'+a+';--page:#'+p+';--spot:#'+b+'"><i></i>'+name+'</button>').join('')+'</div>'+row('paper','纸张',['无纹','细纹','粗纹'],+html.dataset.stock))+
    row('quiet','动效',['跟随系统','减少'],+html.dataset.quiet)+'<small>这些设置也会应用到 R知。抽样结果仍保留在当前页面。</small>'
   if(!dialog.open)dialog.showModal()
  }
