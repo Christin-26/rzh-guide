@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" id="tint154" content="#fffdf6"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="15.7"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" id="tint154" content="#fffdf6"><meta name="author" content="SYSU-Christin"><meta name="rzh-version" content="15.8"><link rel="manifest" href="./manifest.webmanifest"><meta name="description" content="R知 · 面向医学和公共卫生学生的 R 语言与统计学学习网站，提供函数词典、科研绘图与统计实验。">
 <script>
 (function(){
  if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
@@ -3929,6 +3929,155 @@ body[data-quiet="0"] #content a:is(:hover,:focus-visible) .tool156{transform:tra
 .book157 nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .book157 a:hover{text-decoration:underline}
 
+</style><style>
+
+.seasonScene,.seasonScene:hover,.seasonScene:focus,.seasonScene:active{display:block;position:relative;margin:0;padding:0;border:0;background:none;width:100%;aspect-ratio:840/560;cursor:pointer;pointer-events:auto;isolation:isolate;border-radius:14px;--tiltX:0px;--tiltY:0px;touch-action:manipulation;box-shadow:none;overflow:visible}
+.theatrePaper{position:absolute;inset:0;perspective:920px;perspective-origin:50% 55%;pointer-events:none;isolation:isolate}
+.popPlane,.grainPaper,.popPlane>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.popPlane{transform-origin:50% var(--hinge);transform:translate(calc(var(--tiltX) * var(--d)),calc(var(--tiltY) * var(--d)));transition:transform .42s ease-out;pointer-events:none;backface-visibility:hidden}
+.skyPaper>svg,.floorPaper>svg{filter:drop-shadow(0 4px 4px #30200824)}
+.farPaper>svg,.mainPaper>svg,.frontPaper>svg{filter:drop-shadow(1.8px 3.2px 1.6px #412c1738)}
+.grainPaper{pointer-events:none;background-image:var(--texture);background-size:210px 210px;mix-blend-mode:multiply;opacity:.35;mask-image:radial-gradient(ellipse at 50% 60%,#000 45%,transparent 77%)}
+body[data-quiet="0"] .unfoldPaper .popPlane{animation:standPaper .96s var(--delay) cubic-bezier(.30,.64,.30,1) backwards}
+@keyframes standPaper{0%{opacity:0;transform:rotateX(-86deg)}11%{opacity:1}76%{transform:rotateX(8deg)}100%{transform:rotateX(0deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .seaCloud{animation:driftPaper 15s ease-in-out infinite alternate}
+ body[data-quiet="0"] .flyingGulls{animation:gullPaper 8s ease-in-out infinite alternate}
+ body[data-quiet="0"] .seaLights,body[data-quiet="0"] .winkPaper{animation:sunPaper 3.2s ease-in-out infinite alternate}
+ body[data-quiet="0"] .boatpaper{animation:sailPaper 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 98%}
+ body[data-quiet="0"] .chimneySmoke{animation:puffPaper 4s ease-out infinite}
+ body[data-quiet="0"] .flakePaper{animation:fallPaper var(--speed) var(--lag) linear infinite}
+}
+@keyframes driftPaper{to{transform:translateX(-18px)}}
+@keyframes gullPaper{to{transform:translate(30px,-12px)}}
+@keyframes sunPaper{to{opacity:.38}}
+@keyframes sailPaper{0%{transform:translateY(1px) rotate(-2deg)}46%{transform:translateY(-3px) rotate(0)}100%{transform:translateY(2px) rotate(2deg)}}
+@keyframes puffPaper{0%{transform:translateY(4px);opacity:0}37%{opacity:.88}100%{transform:translate(-10px,-21px);opacity:0}}
+@keyframes fallPaper{0%{transform:translate(5px,-28px);opacity:0}19%,69%{opacity:.95}100%{transform:translate(-13px,41px);opacity:0}}
+@media(prefers-reduced-motion:reduce){body .theatrePaper .popPlane{animation:none!important;transition:none!important}}
+
+
+/* Keep the scene in the right margin. Keep the top of the textbox clear. */
+#content .popEdition>.wrap{padding:30px 0 34px}
+#content .popEdition .hero{width:53%;isolation:isolate}
+#content .popEdition .bay154{width:41%;max-width:510px;pointer-events:auto;overflow:visible}
+#content .popEdition h1{margin:19px 0 47px}
+#content .popEdition .search{position:relative;overflow:visible;background:#fffefa;box-shadow:0 3px 0 color-mix(in srgb,var(--mark) 28%,transparent),0 9px 16px #2634280d}
+#content .popEdition .search>.edgePaper{display:block;pointer-events:none;position:absolute;overflow:visible;height:auto;color:inherit;max-width:none;inset:auto;transform:none;z-index:1;filter:drop-shadow(0 1px 1px #1d38232b)}
+#content .popEdition .search>.creeper{width:clamp(144px,33%,215px);left:-3.9%;top:0;transform:translateY(-26%)}
+#content .popEdition .search>.butterfly{width:47px;right:1%;top:-34px;transform:rotate(14deg)}
+#content .popEdition .search>.powder{width:46%;left:-.2%;top:0;transform:translateY(-55%)}
+#content .popEdition .search>.powder2{width:24%;right:3%;top:0;transform:translateY(-55%)}
+#content .popEdition .search>.hat{width:76px;right:-20px;top:-39px;transform:rotate(29deg);transform-origin:44% 68%}
+#content .popEdition #matches{z-index:7}
+#content .popEdition .tries{margin-top:23px}
+#content .popEdition .tries span{color:var(--muted)}
+#content .popEdition .search:focus-within{box-shadow:0 4px 20px color-mix(in srgb,var(--p) 12%,transparent);outline-width:1.5px}
+@media(min-width:761px) and (max-width:1050px){
+ #content .popEdition .bay154{width:38%}
+ #content .popEdition .hero{width:57%}
+ #content .popEdition h1{margin-bottom:44px}
+ #content .popEdition .tries{gap:12px}
+ #content .popEdition .search>.hat{width:67px;top:-35px}
+ #content .popEdition .search>.creeper{width:165px;left:-20px}
+}
+@media(max-width:760px){
+ #content .popEdition>.wrap{padding:10px 0 17px;display:flex;flex-direction:column}
+ #content .popEdition .bay154{width:min(65%,254px);position:relative;order:0;top:auto;right:auto;align-self:center}
+ #content .popEdition .hero{display:contents}
+ #content .popEdition .series{order:-1;width:100%;justify-content:space-between}
+ #content .popEdition .post155{border:0;padding:0}
+ #content .popEdition .series b{font-size:12px}
+ #content .popEdition .series b:before{display:none}
+ #content .popEdition h1{text-align:center;margin:8px 0 32px;font-size:clamp(25px,7.65vw,36px)}
+ #content .popEdition .search{width:100%}
+ #content .popEdition .search>.creeper{width:127px;left:-14px}
+ #content .popEdition .search>.butterfly{width:34px;right:6px;top:-24px}
+ #content .popEdition .search>.hat{width:57px;right:-12px;top:-29px}
+ #content .popEdition .search>.powder{width:49%}
+ #content .popEdition .tries{margin:16px auto 0;gap:12px;justify-content:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .popEdition .search .flutterPaper{transform-origin:0 0;animation:pauseFly 6s ease-in-out infinite}
+ body[data-quiet="0"] .popEdition .search:focus-within .flutterPaper{animation:gentleWings 1.2s ease-in-out 2}
+ body[data-quiet="0"] #content .popEdition .search>.hat{transition:transform .4s cubic-bezier(.28,1.3,.78,1)}
+ body[data-quiet="0"] #content .popEdition .search:focus-within>.hat{transform:rotate(18deg)}
+}
+@keyframes pauseFly{0%,60%,78%,100%{transform:scaleX(1)}69%{transform:scaleX(.62)}}
+@keyframes gentleWings{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.5)}}
+
+
+/* Fine grain confined to the page, no halo around the paper edges. */
+#content .grainPaper{opacity:.092;background-size:123px 123px;clip-path:polygon(3% 82%,10% 49%,21% 26%,50% 10%,70% 14%,88% 36%,95% 79%,52% 92%);mask-image:radial-gradient(ellipse at 50% 53%,#000 53%,transparent 76%)}
+body[data-stock="0"] #content .grainPaper{display:none}
+#content .popEdition .search>.hat{top:-34px;right:-14px}
+#content .popEdition .search>.powder2{right:2%;width:21%}
+#content .popEdition .tries>*{white-space:nowrap}
+#content .popEdition .search .edgePaper{transition:opacity .26s}
+@media(min-width:761px) and (max-width:1050px){
+ #content .popEdition .search>.hat{top:-29px;right:-10px}
+ #content .popEdition .tries{gap:clamp(10px,1.5vw,16px)}
+ #content .popEdition .tries :is(button,a,span){font-size:13px!important}
+}
+@media(max-width:860px){
+ #content .popEdition .tries>span{display:none}
+}
+@media(max-width:760px){
+ #content .popEdition .search>.hat{width:55px;right:-6px;top:-24px}
+ #content .popEdition .search>.powder2{width:27%}
+ #content .popEdition .search>.creeper{width:133px;left:-13px}
+}
+@media(max-width:375px){
+ #content .popEdition .search>.hat{width:52px;right:-4px;top:-22px}
+ #content .popEdition .tries{gap:9px}
+ #content .popEdition .search>.creeper{width:121px;left:-10px}
+}
+
+
+#content .popEdition .search #matches:not([hidden]){animation:none}
+@media (prefers-reduced-motion:no-preference){
+body[data-quiet="0"] #content .popEdition .search #matches:not([hidden]){animation:paperResultsIn .18s ease-out}
+}
+@keyframes paperResultsIn{from{transform:translateY(-4px)}to{transform:none}}
+#content .seasonScene:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .millRotor{animation:paperBreeze 32s linear infinite;transform-origin:0 0}
+}
+@keyframes paperBreeze{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .trainRoll{animation:trainArrival 3.6s cubic-bezier(.25,.65,.4,1) both}
+ body[data-quiet="0"] .fallMaple{animation:rustlePaper 6s ease-in-out infinite alternate}
+}
+@keyframes trainArrival{from{transform:translateX(13px)}to{transform:translateX(-27px)}}
+@keyframes rustlePaper{to{transform:translate(-17px,20px)}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .liftCar{animation:paperAscent 10s ease-in-out alternate infinite}
+}
+@keyframes paperAscent{from{transform:translate(-12px,3.63px)}to{transform:translate(64px,-19.36px)}}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .swingRed{transform-origin:0 -103px;animation:lanternBreeze 4.8s ease-in-out infinite alternate}
+}
+@keyframes lanternBreeze{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#content .popEdition .search>.rimLeft{width:clamp(128px,29%,178px);left:-2.8%;top:0;transform:translateY(-61%)}
+#content .popEdition .search>.rimRight{width:63px;right:1%;top:0;transform:translateY(-81%);transform-origin:48% 81%}
+@media(max-width:1050px){
+ #content .popEdition .search>.rimLeft{width:135px;left:-12px}
+ #content .popEdition .search>.rimRight{width:57px}
+}
+@media(max-width:760px){
+ #content .popEdition .search>.rimLeft{width:118px;left:-10px}
+ #content .popEdition .search>.rimRight{width:45px;right:2%}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-quiet="0"] .search:focus-within>.rimRight{animation:liftRim .76s ease-out}
+ body[data-quiet="0"][data-season="0"] .search:focus-within>.rimRight{animation:flyRim 1.15s ease}
+}
+@keyframes liftRim{40%{transform:translateY(-91%) rotate(-9deg)}68%{transform:translateY(-79%) rotate(4deg)}}
+@keyframes flyRim{35%{transform:translate(14%,-99%) rotate(-9deg)}}
+body[data-quiet="1"] #content .seasonScene{cursor:default}
+@media(prefers-reduced-motion:reduce){#content .seasonScene{cursor:default}}
+#content .seasonScene:disabled{opacity:1;filter:none;cursor:default}
+
 </style></head><body><div id="paper"></div><a class="skip" href="#content">跳到正文</a><header class="mast"></header><main id="content" tabindex="-1"><section id="intro" aria-label="R知正在加载">
 <div class="daybook"><svg class="bootGraph154" viewBox="0 0 284 128" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
  <path opacity=".32" stroke-dasharray="1 4" d="M4 109h276M4 81h276M4 53h276M4 25h276M38 12v106m36-106v106m36-106v106m36-106v106m36-106v106m36-106v106m36-106v106"/>
@@ -3968,4 +4117,4 @@ body[data-quiet="0"] #content a:is(:hover,:focus-visible) .tool156{transform:tra
 <div id="retryRow" hidden><button onclick="location.reload()">重新加载</button>　<a href="./legacy.html">打开旧版</a></div>
 <noscript>请开启 JavaScript 后刷新页面。</noscript>
 </div></section>
-</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app157.js"></script></body></html>
+</main><footer class="wrap"></footer><dialog id="modal" aria-labelledby="dialogtitle"></dialog><div id="toast" role="status"></div><script defer src="assets/entries120.js"></script><script defer src="assets/charts092.js"></script><script defer src="assets/app158.js"></script></body></html>
